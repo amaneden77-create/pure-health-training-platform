@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة تدريب سفراء بيور هيلث - الكورس الشامل</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.4.19/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #065f46 0%, #047857 50%, #059669 100%);
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .progress-bar {
+            transition: width 0.5s ease-in-out;
+        }
+        
+        .module-card:hover {
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .typing-animation {
+            overflow: hidden;
+            border-right: 3px solid #059669;
+            white-space: nowrap;
+            animation: typing 3s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: #059669; }
+        }
+        
+        .video-container {
+            position: relative;
+            width: 100%;
+            height: 0;
+            padding-bottom: 56.25%;
+        }
+        
+        .video-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #1f2937, #374151);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+        }
+        
+        .audio-visualizer {
+            display: flex;
+            align-items: end;
+            gap: 2px;
+            height: 40px;
+        }
+        
+        .audio-bar {
+            width: 3px;
+            background: #059669;
+            border-radius: 2px;
+            animation: audioWave 1s ease-in-out infinite alternate;
+        }
+        
+        @keyframes audioWave {
+            0% { height: 10px; }
+            100% { height: 40px; }
+        }
+        
+        .certificate-border {
+            background: linear-gradient(45deg, #fbbf24, #f59e0b, #d97706);
+            padding: 3px;
+            border-radius: 16px;
+        }
+        
+        .floating-element {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .certificate-container {
+            background: linear-gradient(135deg, #fef3c7 0%, #fef9c3 50%, #fefce8 100%);
+            border: 8px double #d97706;
+            padding: 40px;
+            position: relative;
+        }
+
+        .certificate-container::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 2px solid #d97706;
+            pointer-events: none;
+        }
+
+        .stats-card {
+            transition: all 0.3s ease;
+        }
+
+        .stats-card:hover {
+            transform: scale(1.05);
+        }
+
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Registration Modal -->
+    <div id="registrationModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <div class="text-center mb-6">
+                <div class="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="text-4xl">👤</span>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-800">مرحباً بك في أكاديمية بيور هيلث</h2>
+                <p class="text-gray-600 mt-2">يرجى إدخال بياناتك للبدء في التدريب</p>
+            </div>
+            <form id="registrationForm" class="space-y-4">
+                <div>
+                    <label class="block text-gray-700 font-bold mb-2">الاسم الكامل *</label>
+                    <input type="text" id="userName" required 
+                        class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+                        placeholder="أدخل اسمك الكامل">
+                </div>
+                <div>
+                    <label class="block text-gray-700 font-bold mb-2">البريد الإلكتروني</label>
+                    <input type="email" id="userEmail" 
+                        class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+                        placeholder="example@email.com">
+                </div>
+                <div>
+                    <label class="block text-gray-700 font-bold mb-2">رقم الهاتف</label>
+                    <input type="tel" id="userPhone" 
+                        class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+                        placeholder="01xxxxxxxxx">
+                </div>
+                <button type="submit" class="w-full bg-emerald-600 text-white py-4 rounded-xl font-bold hover:bg-emerald-700 transition-colors text-lg">
+                    🚀 ابدأ التدريب
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div id="profileModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">الملف الشخصي</h2>
+                <button onclick="closeProfile()" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+            </div>
+            <div class="text-center mb-6">
+                <div class="w-24 h-24 bg-amber-400 rounded-full flex items-center justify-center mx-auto mb-4 text-4xl text-gray-900 font-bold" id="profileAvatar">
+                    م
+                </div>
+                <h3 class="text-xl font-bold text-gray-800" id="profileName">محمد أحمد</h3>
+                <p class="text-gray-600" id="profileEmail">-</p>
+            </div>
+            
+            <div class="space-y-4">
+                <div class="bg-emerald-50 p-4 rounded-xl">
+                    <div class="flex justify-between items-center">
+                        <span class="text-emerald-700 font-bold">التقدم العام</span>
+                        <span class="text-emerald-600 font-bold" id="profileProgress">0%</span>
+                    </div>
+                    <div class="w-full bg-emerald-200 rounded-full h-3 mt-2">
+                        <div class="bg-emerald-600 h-3 rounded-full" id="profileProgressBar" style="width: 0%"></div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-blue-50 p-4 rounded-xl text-center stats-card">
+                        <div class="text-3xl font-bold text-blue-600" id="completedLessonsCount">0</div>
+                        <div class="text-sm text-blue-700">دروس مكتملة</div>
+                    </div>
+                    <div class="bg-purple-50 p-4 rounded-xl text-center stats-card">
+                        <div class="text-3xl font-bold text-purple-600" id="completedModulesCount">0</div>
+                        <div class="text-sm text-purple-700">وحدات مكتملة</div>
+                    </div>
+                </div>
+                
+                <div class="bg-amber-50 p-4 rounded-xl">
+                    <h4 class="font-bold text-amber-800 mb-2">الشهادات المكتسبة</h4>
+                    <div id="earnedCertificates" class="space-y-2">
+                        <p class="text-amber-600 text-sm">لم تحصل على شهادات بعد</p>
+                    </div>
+                </div>
+                
+                <button onclick="resetProgress()" class="w-full bg-red-100 text-red-600 py-3 rounded-xl font-bold hover:bg-red-200 transition-colors">
+                    🔄 إعادة تعيين التقدم
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <nav class="gradient-bg text-white shadow-2xl sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center cursor-pointer" onclick="showWelcome()">
+                        <span class="text-emerald-600 font-black text-xl">P</span>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold">بيور هيلث للاستثمار الطبي</h1>
+                        <p class="text-emerald-200 text-sm">منصة تدريب السفراء</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <div class="text-center">
+                        <div class="text-2xl font-bold" id="progressPercent">0%</div>
+                        <div class="text-xs text-emerald-200">التقدم العام</div>
+                    </div>
+                    <div class="w-10 h-10 bg-amber-400 rounded-full flex items-center justify-center text-gray-900 font-bold cursor-pointer" onclick="showProfile()" id="navAvatar">
+                        م
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container mx-auto px-4 py-8 pb-24">
+        <!-- Welcome Section -->
+        <div id="welcomeSection" class="mb-12">
+            <div class="gradient-bg rounded-3xl p-8 text-white relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-64 h-64 bg-emerald-400 rounded-full opacity-20 -translate-x-32 -translate-y-32"></div>
+                <div class="absolute bottom-0 right-0 w-48 h-48 bg-amber-400 rounded-full opacity-20 translate-x-24 translate-y-24"></div>
+                <div class="relative z-10">
+                    <h2 class="text-3xl md:text-4xl font-black mb-4">مرحباً بك في أكاديمية بيور هيلث 🎓</h2>
+                    <p class="text-lg md:text-xl text-emerald-100 mb-6 max-w-3xl">
+                        أنت على وشك البدء في رحلة تدريبية شاملة لتصبح سفيراً معتمداً لشركة بيور هيلث للاستثمار الطبي. 
+                        ستتعلم كل ما تحتاجه لتمثيل الشركة بأفضل صورة وتحقيق أهدافنا الاستثمارية والطبية في فوة وخارجها.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <button onclick="startTraining()" class="bg-amber-400 text-gray-900 px-8 py-4 rounded-xl font-bold hover:bg-amber-300 transition-all transform hover:scale-105 shadow-lg">
+                            🚀 ابدأ التدريب الآن
+                        </button>
+                        <button onclick="showOverview()" class="glass-effect text-white px-8 py-4 rounded-xl font-bold hover:bg-white hover:bg-opacity-20 transition-all">
+                            📊 نظرة عامة على المنهج
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Overview -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
+                <div class="bg-white rounded-2xl p-6 shadow-lg text-center stats-card">
+                    <div class="text-4xl font-bold text-emerald-600">8</div>
+                    <div class="text-gray-600">وحدات تدريبية</div>
+                </div>
+                <div class="bg-white rounded-2xl p-6 shadow-lg text-center stats-card">
+                    <div class="text-4xl font-bold text-blue-600">8</div>
+                    <div class="text-gray-600">دروس تفاعلية</div>
+                </div>
+                <div class="bg-white rounded-2xl p-6 shadow-lg text-center stats-card">
+                    <div class="text-4xl font-bold text-purple-600">8</div>
+                    <div class="text-gray-600">اختبارات</div>
+                </div>
+                <div class="bg-white rounded-2xl p-6 shadow-lg text-center stats-card">
+                    <div class="text-4xl font-bold text-amber-600">1</div>
+                    <div class="text-gray-600">شهادة معتمدة</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Training Modules Grid -->
+        <div id="modulesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-12" style="display: none;">
+            <!-- Module cards will be generated here -->
+        </div>
+
+        <!-- Lesson Content Area -->
+        <div id="lessonContent" class="hidden">
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+                <div id="lessonHeader" class="bg-gradient-to-r from-emerald-600 to-emerald-700 text-white p-6">
+                    <!-- Lesson header content -->
+                </div>
+                <div id="lessonBody" class="p-8">
+                    <!-- Lesson body content -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Assessment Section -->
+        <div id="assessmentSection" class="hidden">
+            <div class="bg-white rounded-3xl shadow-xl p-8">
+                <div class="text-center mb-8">
+                    <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-4xl">📝</span>
+                    </div>
+                    <h2 class="text-3xl font-bold text-gray-800 mb-2">اختبار الوحدة</h2>
+                    <p class="text-gray-600">اختبر معلوماتك واحصل على الشهادة</p>
+                </div>
+                <div id="quizContainer">
+                    <!-- Quiz questions will be generated here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Certificate Section -->
+        <div id="certificateSection" class="hidden">
+            <div class="certificate-border">
+                <div id="certificateContent" class="certificate-container bg-white rounded-2xl text-center">
+                    <div class="mb-6">
+                        <div class="w-20 h-20 bg-gradient-to-br from-amber-400 to-amber-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-3xl text-white">🏆</span>
+                        </div>
+                        <h2 class="text-3xl font-bold text-gray-800 mb-2">شهادة إتمام</h2>
+                        <div class="w-32 h-1 bg-gradient-to-r from-amber-400 to-amber-600 mx-auto"></div>
+                    </div>
+                    <div class="mb-6">
+                        <p class="text-lg text-gray-600 mb-2">نشهد بأن</p>
+                        <h3 class="text-3xl font-bold text-emerald-600 mb-4" id="certificateName">محمد أحمد</h3>
+                        <p class="text-lg text-gray-600 mb-2">قد أتم بنجاح</p>
+                        <h4 class="text-xl font-bold text-gray-800 mb-2" id="certificateModule">الوحدة التدريبية</h4>
+                        <p class="text-gray-600 mb-4">من برنامج سفير بيور هيلث المعتمد</p>
+                        <div class="flex justify-center items-center space-x-8 space-x-reverse text-sm text-gray-500">
+                            <div>التاريخ: <span id="certificateDate"></span></div>
+                            <div>الدرجة: <span id="certificateGrade">ممتاز</span></div>
+                        </div>
+                    </div>
+                    <div class="flex justify-center items-center space-x-4 space-x-reverse mt-6">
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                                <span class="text-emerald-600 font-black text-xl">P</span>
+                            </div>
+                            <p class="text-xs text-gray-500">بيور هيلث</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex justify-center gap-4 mt-6 no-print">
+                <button onclick="downloadCertificate()" class="bg-emerald-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-emerald-700 transition-all">
+                    📥 تحميل الشهادة
+                </button>
+                <button onclick="showModulesGrid()" class="bg-gray-200 text-gray-700 px-8 py-3 rounded-xl font-bold hover:bg-gray-300 transition-all">
+                    ← العودة للوحدات
+                </button>
+            </div>
+        </div>
+
+        <!-- Final Certificate Section -->
+        <div id="finalCertificateSection" class="hidden">
+            <div class="certificate-border">
+                <div id="finalCertificateContent" class="certificate-container bg-white rounded-2xl text-center">
+                    <div class="mb-6">
+                        <div class="w-24 h-24 bg-gradient-to-br from-amber-400 to-amber-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-4xl text-white">🎓</span>
+                        </div>
+                        <h2 class="text-4xl font-bold text-gray-800 mb-2">شهادة سفير معتمد</h2>
+                        <div class="w-48 h-1 bg-gradient-to-r from-amber-400 to-amber-600 mx-auto"></div>
+                    </div>
+                    <div class="mb-6">
+                        <p class="text-xl text-gray-600 mb-2">نشهد بأن</p>
+                        <h3 class="text-4xl font-bold text-emerald-600 mb-4" id="finalCertificateName">محمد أحمد</h3>
+                        <p class="text-xl text-gray-600 mb-2">قد أتم بنجاح جميع متطلبات برنامج</p>
+                        <h4 class="text-2xl font-bold text-gray-800 mb-4">سفير بيور هيلث المعتمد</h4>
+                        <p class="text-gray-600 mb-4">وأصبح مؤهلاً لتمثيل شركة بيور هيلث للاستثمار الطبي</p>
+                        <div class="flex justify-center items-center space-x-8 space-x-reverse text-sm text-gray-500">
+                            <div>التاريخ: <span id="finalCertificateDate"></span></div>
+                            <div>المعدل العام: <span id="finalCertificateGrade">ممتاز</span></div>
+                        </div>
+                    </div>
+                    <div class="flex justify-center items-center space-x-8 space-x-reverse mt-6">
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                                <span class="text-emerald-600 font-black text-xl">P</span>
+                            </div>
+                            <p class="text-xs text-gray-500">بيور هيلث للاستثمار الطبي</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex justify-center gap-4 mt-6 no-print">
+                <button onclick="downloadFinalCertificate()" class="bg-amber-500 text-white px-8 py-3 rounded-xl font-bold hover:bg-amber-600 transition-all">
+                    📥 تحميل الشهادة النهائية
+                </button>
+                <button onclick="showModulesGrid()" class="bg-gray-200 text-gray-700 px-8 py-3 rounded-xl font-bold hover:bg-gray-300 transition-all">
+                    ← العودة للوحدات
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white shadow-lg border-t z-40">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-sm font-bold text-gray-600">التقدم في التدريب</span>
+                <span class="text-sm font-bold text-emerald-600" id="progressText">0 من 8 وحدات</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-3">
+                <div class="bg-gradient-to-r from-emerald-500 to-emerald-600 h-3 rounded-full progress-bar" style="width: 0%" id="progressBar"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Training Data Structure
+        const trainingData = {
+            modules: [
+                {
+                    id: 1,
+                    title: "الأساس الفلسفي والاستراتيجي",
+                    description: "فهم رؤية ورسالة بيور هيلث وموقعها في السوق",
+                    icon: "🎯",
+                    color: "from-blue-500 to-blue-600",
+                    lessons: [
+                        {
+                            id: 1,
+                            title: "رؤية بيور هيلث 2030",
+                            type: "video",
+                            duration: "15 دقيقة",
+                            content: `
+                                <h3 class="text-2xl font-bold mb-4">رؤية بيور هيلث للمستقبل</h3>
+                                <div class="video-container mb-6">
+                                    <div class="video-placeholder">
+                                        <div class="text-center text-white">
+                                            <div class="text-6xl mb-4">▶️</div>
+                                            <p class="text-xl font-bold">فيديو: رؤية الشركة 2030</p>
+                                            <p class="text-sm opacity-75">مدة العرض: 15 دقيقة</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="prose prose-lg max-w-none">
+                                    <p class="text-lg leading-relaxed mb-4">
+                                        تهدف شركة بيور هيلث إلى أن تصبح الرائدة في مجال الاستثمار الطبي في مصر والشرق الأوسط. 
+                                        نحن نؤمن بأن الصحة استثمار وليس مجرد خدمة، ولذلك نعمل على بناء منظومة طبية متكاملة تجمع بين الجودة العالمية والأسعار التنافسية.
+                                    </p>
+                                    <h4 class="text-xl font-bold mb-3">أهدافنا الاستراتيجية:</h4>
+                                    <ul class="list-disc list-inside space-y-2 mb-6">
+                                        <li>إنشاء شبكة متكاملة من المرافق الطبية في فوة ومحافظة كفر الشيخ</li>
+                                        <li>تطبيق أحدث التقنيات والذكاء الاصطناعي في الخدمات الطبية</li>
+                                        <li>التحول إلى شركة مساهمة عامة خلال عامين</li>
+                                        <li>التوسع إقليمياً ودولياً</li>
+                                        <li>تحقيق عائد استثماري مستدام للمساهمين</li>
+                                    </ul>
+                                </div>
+                            `
+                        },
+                        {
+                            id: 2,
+                            title: "لماذا فوة؟ استراتيجية المحيط الأزرق",
+                            type: "text",
+                            duration: "20 دقيقة",
+                            content: `
+                                <h3 class="text-2xl font-bold mb-6">استراتيجية اختيار فوة كمقر رئيسي</h3>
+                                <div class="bg-emerald-50 border-r-4 border-emerald-500 p-6 mb-6">
+                                    <h4 class="font-bold text-emerald-800 mb-2">المحيط الأزرق مقابل المحيط الأحمر</h4>
+                                    <p class="text-emerald-700">
+                                        بينما تتنافس الشركات في العواصم الكبرى (المحيط الأحمر)، اخترنا فوة لنخلق سوقاً جديداً خالياً من المنافسة الشرسة (المحيط الأزرق).
+                                    </p>
+                                </div>
+                                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                                    <div class="bg-red-50 p-6 rounded-xl border border-red-200">
+                                        <h5 class="font-bold text-red-800 mb-3">المحيط الأحمر (العواصم)</h5>
+                                        <ul class="text-red-700 space-y-1 text-sm">
+                                            <li>• منافسة شديدة</li>
+                                            <li>• تكاليف عالية</li>
+                                            <li>• هوامش ربح منخفضة</li>
+                                            <li>• صعوبة في التميز</li>
+                                        </ul>
+                                    </div>
+                                    <div class="bg-blue-50 p-6 rounded-xl border border-blue-200">
+                                        <h5 class="font-bold text-blue-800 mb-3">المحيط الأزرق (فوة)</h5>
+                                        <ul class="text-blue-700 space-y-1 text-sm">
+                                            <li>• سوق غير مستغل</li>
+                                            <li>• تكاليف معقولة</li>
+                                            <li>• هوامش ربح عالية</li>
+                                            <li>• ولاء العملاء المضمون</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            `
+                        }
+                    ]
+                },
+                {
+                    id: 2,
+                    title: "التسويق الطبي وتجربة المريض",
+                    description: "كيفية تحويل المريض إلى مروج للعلامة التجارية",
+                    icon: "🏥",
+                    color: "from-emerald-500 to-emerald-600",
+                    lessons: [
+                        {
+                            id: 1,
+                            title: "فلسفة 'الضيف' وليس المريض",
+                            type: "text",
+                            duration: "25 دقيقة",
+                            content: `
+                                <h3 class="text-2xl font-bold mb-6">إعادة تعريف تجربة المريض</h3>
+                                <div class="bg-amber-50 border-r-4 border-amber-500 p-6 mb-6">
+                                    <h4 class="font-bold text-amber-800 mb-2">القاعدة الذهبية</h4>
+                                    <p class="text-amber-700 text-lg">
+                                        في بيور هيلث، كل من يدخل مرافقنا هو "ضيف" وليس مجرد مريض. الضيف يُكرم، يُسمع له، ولا يُترك منتظراً.
+                                    </p>
+                                </div>
+                                
+                                <h4 class="text-xl font-bold mb-4">بروتوكولات الخدمة المتميزة:</h4>
+                                
+                                <div class="space-y-6">
+                                    <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
+                                        <h5 class="font-bold text-emerald-600 mb-3 flex items-center">
+                                            <span class="w-8 h-8 bg-emerald-100 rounded-full flex items-center justify-center ml-3 text-sm">1</span>
+                                            قاعدة الـ 10 أقدام
+                                        </h5>
+                                        <p class="text-gray-700 mb-3">
+                                            أي موظف يمر بجانب ضيف على مسافة 10 أقدام يجب أن يبتسم ويحييه، حتى لو كان مشغولاً.
+                                        </p>
+                                    </div>
+                                    
+                                    <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
+                                        <h5 class="font-bold text-emerald-600 mb-3 flex items-center">
+                                            <span class="w-8 h-8 bg-emerald-100 rounded-full flex items-center justify-center ml-3 text-sm">2</span>
+                                            الاستجابة الفورية
+                                        </h5>
+                                        <p class="text-gray-700 mb-3">
+                                            الهاتف لا يرن أكثر من 3 مرات، والاستفسارات تُجاب فوراً أو يُحدد موعد للرد خلال ساعة.
+                                        </p>
+                                    </div>
+                                </div>
+                            `
+                        }
+                    ]
+                },
+                {
+                    id: 3,
+                    title: "فن التواصل مع المستثمرين",
+                    description: "مهارات الإقناع وبناء الثقة مع المستثمرين المحتملين",
+                    icon: "💼",
+                    color: "from-purple-500 to-purple-600",
+                    lessons: [
+                        {
+                            id: 1,
+                            title: "لغة الأرقام والعائد الاستثماري",
+                            type: "text",
+                            duration: "30 دقيقة",
+                            content: `
+                                <h3 class="text-2xl font-bold mb-6">التحدث بلغة المستثمر</h3>
+                                <div class="bg-purple-50 border-r-4 border-purple-500 p-6 mb-6">
+                                    <h4 class="font-bold text-purple-800 mb-2">القاعدة الأساسية</h4>
+                                    <p class="text-purple-700">
+                                        المستثمر لا يهتم بالكلام العاطفي، بل بالأرقام الواضحة والعائد المضمون والمخاطر المحسوبة.
+                                    </p>
+                                </div>
+                                
+                                <h4 class="text-xl font-bold mb-4">نموذج العرض الاستثماري:</h4>
+                                
+                                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                                    <div class="bg-white border border-gray-200 rounded-xl p-6">
+                                        <h5 class="font-bold text-emerald-600 mb-4">المشروع الحالي: مركز التحاليل</h5>
+                                        <div class="space-y-3 text-sm">
+                                            <div class="flex justify-between">
+                                                <span>رأس المال المطلوب:</span>
+                                                <span class="font-bold">2 مليون جنيه</span>
+                                            </div>
+                                            <div class="flex justify-between">
+                                                <span>العائد المتوقع سنوياً:</span>
+                                                <span class="font-bold text-green-600">35%</span>
+                                            </div>
+                                            <div class="flex justify-between">
+                                                <span>فترة الاسترداد:</span>
+                                                <span class="font-bold">3 سنوات</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="bg-white border border-gray-200 rounded-xl p-6">
+                                        <h5 class="font-bold text-blue-600 mb-4">المشروع المستقبلي: المستشفى</h5>
+                                        <div class="space-y-3 text-sm">
+                                            <div class="flex justify-between">
+                                                <span>رأس المال المطلوب:</span>
+                                                <span class="font-bold">15 مليون جنيه</span>
+                                            </div>
+                                            <div class="flex justify-between">
+                                                <span>العائد المتوقع سنوياً:</span>
+                                                <span class="font-bold text-green-600">40%</span>
+                                            </div>
+                                            <div class="flex justify-between">
+                                                <span>فترة الاسترداد:</span>
+                                                <span class="font-bold">4 سنوات</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            `
+                        }
+                    ]
+                },
+                {
+                    id: 4,
+                    title: "معايير الرعاية الطبية العالمية",
+                    description: "تطبيق أعلى معايير الجودة في الخدمات الطبية",
+                    icon: "⚕️",
+                    color: "from-red-500 to-red-600",
+                    lessons: [
+                        {
+                            id: 1,
+                            title: "بروتوكولات الجودة والسلامة",
+                            type: "video",
+                            duration: "22 دقيقة",
+                            content: `
+                                <h3 class="text-2xl font-bold mb-6">معايير الجودة العالمية في بيور هيلث</h3>
+                                <div class="video-container mb-6">
+                                    <div class="video-placeholder">
+                                        <div class="text-center text-white">
+                                            <div class="text-6xl mb-4">🎥</div>
+                                            <p class="text-xl font-bold">فيديو تدريبي: بروتوكولات السلامة</p>
+                                            <p class="text-sm opacity-75">مدة العرض: 22 دقيقة</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <h4 class="text-xl font-bold mb-4">المعايير الأساسية:</h4>
+                                <div class="grid md:grid-cols-2 gap-6">
+                                    <div class="space-y-4">
+                                        <div class="bg-white border border-gray-200 rounded-xl p-4">
+                                            <h5 class="font-bold text-red-600 mb-2">🔒 السلامة أولاً</h5>
+                                            <ul class="text-sm text-gray-600 space-y-1">
+                                                <li>• تعقيم شامل كل 30 دقيقة</li>
+                                                <li>• فحص الأجهزة يومياً</li>
+                                                <li>• تدريب الطوارئ شهرياً</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="space-y-4">
+                                        <div class="bg-white border border-gray-200 rounded-xl p-4">
+                                            <h5 class="font-bold text-green-600 mb-2">⭐ رضا المريض</h5>
+                                            <ul class="text-sm text-gray-600 space-y-1">
+                                                <li>• استطلاع رأي بعد كل زيارة</li>
+                                                <li>• متابعة ما بعد العلاج</li>
+                                                <li>• خط ساخن للشكاوى</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            `
+                        }
+                    ]
+                },
+                {
+                    id: 5,
+                    title: "التكنولوجيا والذكاء الاصطناعي",
+                    description: "دمج التقنيات الحديثة في الخدمات الطبية",
+                    icon: "🤖",
+                    color: "from-indigo-500 to-indigo-600",
+                    lessons: [
+                        {
+                            id: 1,
+                            title: "تطبيقات بيور هيلث الذكية",
+                            type: "text",
+                            duration: "20 دقيقة",
+                            content: `
+                                <h3 class="text-2xl font-bold mb-6">منظومة التطبيقات الذكية</h3>
+                                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                                    <div class="bg-gradient-to-br from-blue-500 to-blue-600 text-white p-6 rounded-xl">
+                                        <h4 class="font-bold text-xl mb-3">📱 تطبيق المرضى</h4>
+                                        <ul class="space-y-2 text-sm">
+                                            <li>• حجز المواعيد الفوري</li>
+                                            <li>• تتبع النتائج والتقارير</li>
+                                            <li>• تذكير بالأدوية</li>
+                                            <li>• استشارات عن بُعد</li>
+                                        </ul>
+                                    </div>
+                                    <div class="bg-gradient-to-br from-green-500 to-green-600 text-white p-6 rounded-xl">
+                                        <h4 class="font-bold text-xl mb-3">👨‍⚕️ تطبيق الأطباء</h4>
+                                        <ul class="space-y-2 text-sm">
+                                            <li>• الملفات الطبية الإلكترونية</li>
+                                            <li>• مساعد ذكي للتشخيص</li>
+                                            <li>• جدولة العمليات</li>
+                                            <li>• التواصل مع الفريق</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            `
+                        }
+                    ]
+                },
+                {
+                    id: 6,
+                    title: "فهم السوق المحلي في فوة",
+                    description: "التعامل مع تحديات المجتمع الريفي والوعي الاستثماري",
+                    icon: "🏘️",
+                    color: "from-teal-500 to-teal-600",
+                    lessons: [
+                        {
+                            id: 1,
+                            title: "خصائص المجتمع المحلي",
+                            type: "text",
+                            duration: "25 دقيقة",
+                            content: `
+                                <h3 class="text-2xl font-bold mb-6">فهم المجتمع المحلي في فوة</h3>
+                                <div class="bg-teal-50 border-r-4 border-teal-500 p-6 mb-6">
+                                    <h4 class="font-bold text-teal-800 mb-2">التحدي الأساسي</h4>
+                                    <p class="text-teal-700">
+                                        المجتمع المحلي في فوة يتميز بالثراء المالي ولكن يفتقر للوعي بالاستثمارات الحديثة، 
+                                        خاصة في القطاع الطبي والتكنولوجي.
+                                    </p>
+                                </div>
+                                
+                                <h4 class="text-xl font-bold mb-4">خصائص السوق المحلي:</h4>
+                                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                                    <div class="bg-green-50 p-4 rounded-lg border border-green-200">
+                                        <h5 class="font-bold text-green-800 mb-2">💰 نقاط القوة</h5>
+                                        <ul class="text-green-700 text-sm space-y-1">
+                                            <li>• قوة شرائية عالية</li>
+                                            <li>• ولاء للعلامات المحلية</li>
+                                            <li>• تقدير للجودة العالية</li>
+                                        </ul>
+                                    </div>
+                                    <div class="bg-red-50 p-4 rounded-lg border border-red-200">
+                                        <h5 class="font-bold text-red-800 mb-2">⚠️ التحديات</h5>
+                                        <ul class="text-red-700 text-sm space-y-1">
+                                            <li>• مقاومة التغيير</li>
+                                            <li>• عدم فهم الاستثمار الطبي</li>
+                                            <li>• تفضيل الاستثمارات التقليدية</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            `
+                        }
+                    ]
+                },
+                {
+                    id: 7,
+                    title: "إدارة المشاريع والتوسع",
+                    description: "خطط التوسع المحلي والإقليمي للشركة",
+                    icon: "📈",
+                    color: "from-orange-500 to-orange-600",
+                    lessons: [
+                        {
+                            id: 1,
+                            title: "خارطة الطريق 2024-2026",
+                            type: "video",
+                            duration: "18 دقيقة",
+                            content: `
+                                <h3 class="text-2xl font-bold mb-6">استراتيجية التوسع المرحلي</h3>
+                                <div class="video-container mb-6">
+                                    <div class="video-placeholder">
+                                        <div class="text-center text-white">
+                                            <div class="text-6xl mb-4">📊</div>
+                                            <p class="text-xl font-bold">عرض تقديمي: خطة التوسع</p>
+                                            <p class="text-sm opacity-75">مدة العرض: 18 دقيقة</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <h4 class="text-xl font-bold mb-4">المراحل الزمنية:</h4>
+                                <div class="space-y-6">
+                                    <div class="bg-blue-50 border-r-4 border-blue-500 p-6 rounded-lg">
+                                        <h5 class="font-bold text-blue-800 mb-3">المرحلة الأولى (2024): التأسيس</h5>
+                                        <ul class="text-blue-700 text-sm space-y-1">
+                                            <li>✅ إطلاق شبكة الصيدليات</li>
+                                            <li>✅ تشغيل معامل التحاليل</li>
+                                            <li>🔄 الاستحواذ على المستشفى</li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <div class="bg-green-50 border-r-4 border-green-500 p-6 rounded-lg">
+                                        <h5 class="font-bold text-green-800 mb-3">المرحلة الثانية (2025): التوسع المحلي</h5>
+                                        <ul class="text-green-700 text-sm space-y-1">
+                                            <li>🎯 افتتاح فروع في قرى المحافظة</li>
+                                            <li>🎯 إطلاق خدمة التوصيل</li>
+                                            <li>🎯 برامج الفحص الدوري</li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <div class="bg-purple-50 border-r-4 border-purple-500 p-6 rounded-lg">
+                                        <h5 class="font-bold text-purple-800 mb-3">المرحلة الثالثة (2026): الطرح العام</h5>
+                                        <ul class="text-purple-700 text-sm space-y-1">
+                                            <li>🚀 التحول لشركة مساهمة</li>
+                                            <li>🚀 الطرح في البورصة المصرية</li>
+                                            <li>🚀 التوسع في محافظات الدلتا</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            `
+                        }
+                    ]
+                },
+                {
+                    id: 8,
+                    title: "الإعداد للطرح في البورصة",
+                    description: "متطلبات التحول لشركة مساهمة عامة",
+                    icon: "📊",
+                    color: "from-pink-500 to-pink-600",
+                    lessons: [
+                        {
+                            id: 1,
+                            title: "متطلبات الحوكمة والشفافية",
+                            type: "text",
+                            duration: "35 دقيقة",
+                            content: `
+                                <h3 class="text-2xl font-bold mb-6">الاستعداد للطرح العام</h3>
+                                <div class="bg-pink-50 border-r-4 border-pink-500 p-6 mb-6">
+                                    <h4 class="font-bold text-pink-800 mb-2">الهدف الاستراتيجي</h4>
+                                    <p class="text-pink-700">
+                                        التحول من شركة ذات مسؤولية محدودة إلى شركة مساهمة عامة مدرجة في البورصة المصرية خلال عامين.
+                                    </p>
+                                </div>
+                                
+                                <h4 class="text-xl font-bold mb-4">متطلبات الطرح الأساسية:</h4>
+                                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                                    <div class="bg-white border border-gray-200 rounded-xl p-4">
+                                        <h5 class="font-bold text-blue-600 mb-2">📊 المتطلبات المالية</h5>
+                                        <ul class="text-sm text-gray-600 space-y-1">
+                                            <li>• رأس مال لا يقل عن 10 مليون جنيه</li>
+                                            <li>• أرباح موثقة لمدة 3 سنوات</li>
+                                            <li>• قوائم مالية مراجعة</li>
+                                        </ul>
+                                    </div>
+                                    <div class="bg-white border border-gray-200 rounded-xl p-4">
+                                        <h5 class="font-bold text-green-600 mb-2">⚖️ متطلبات الحوكمة</h5>
+                                        <ul class="text-sm text-gray-600 space-y-1">
+                                            <li>• مجلس إدارة مستقل</li>
+                                            <li>• لجان متخصصة</li>
+                                            <li>• سياسات الإفصاح</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            `
+                        }
+                    ]
+                }
+            ],
+            
+            assessments: [
+                {
+                    moduleId: 1,
+                    questions: [
+                        {
+                            question: "ما هي الاستراتيجية الأساسية وراء اختيار فوة كمقر رئيسي لبيور هيلث؟",
+                            options: [
+                                "قرب المؤسسين من المدينة",
+                                "استراتيجية المحيط الأزرق - سوق غير مستغل",
+                                "انخفاض تكاليف الإيجار",
+                                "توفر العمالة الماهرة"
+                            ],
+                            correct: 1
+                        },
+                        {
+                            question: "ما هو الهدف الاستراتيجي لبيور هيلث خلال العامين القادمين؟",
+                            options: [
+                                "فتح فروع في القاهرة",
+                                "التحول إلى شركة مساهمة عامة",
+                                "بيع الشركة لمستثمر أجنبي",
+                                "التركيز على الصيدليات فقط"
+                            ],
+                            correct: 1
+                        }
+                    ]
+                },
+                {
+                    moduleId: 2,
+                    questions: [
+                        {
+                            question: "ما هي الفلسفة الأساسية في التعامل مع المرضى في بيور هيلث؟",
+                            options: [
+                                "معاملتهم كعملاء",
+                                "معاملتهم كمرضى",
+                                "معاملتهم كضيوف",
+                                "معاملتهم كمستثمرين"
+                            ],
+                            correct: 2
+                        },
+                        {
+                            question: "ما هي قاعدة الـ 10 أقدام؟",
+                            options: [
+                                "المسافة بين الأسرّة في المستشفى",
+                                "الابتسام والتحية لأي ضيف على مسافة 10 أقدام",
+                                "المسافة بين الموظفين",
+                                "طول الممرات في المنشأة"
+                            ],
+                            correct: 1
+                        }
+                    ]
+                },
+                {
+                    moduleId: 3,
+                    questions: [
+                        {
+                            question: "ما هو العائد الاستثماري المتوقع سنوياً لمركز التحاليل؟",
+                            options: [
+                                "20%",
+                                "25%",
+                                "35%",
+                                "50%"
+                            ],
+                            correct: 2
+                        },
+                        {
+                            question: "ما الذي يهتم به المستثمر بشكل أساسي؟",
+                            options: [
+                                "الكلام العاطفي",
+                                "الأرقام الواضحة والعائد المضمون",
+                                "القصص الملهمة",
+                                "الوعود المستقبلية"
+                            ],
+                            correct: 1
+                        }
+                    ]
+                },
+                {
+                    moduleId: 4,
+                    questions: [
+                        {
+                            question: "كم مرة يتم التعقيم الشامل في مرافق بيور هيلث؟",
+                            options: [
+                                "كل ساعة",
+                                "كل 30 دقيقة",
+                                "مرة يومياً",
+                                "مرتين يومياً"
+                            ],
+                            correct: 1
+                        },
+                        {
+                            question: "ما هي وسيلة قياس رضا المريض؟",
+                            options: [
+                                "استطلاع رأي بعد كل زيارة",
+                                "مكالمة هاتفية شهرية",
+                                "استبيان سنوي",
+                                "لا يوجد قياس"
+                            ],
+                            correct: 0
+                        }
+                    ]
+                },
+                {
+                    moduleId: 5,
+                    questions: [
+                        {
+                            question: "ما هي نسبة تقليل أوقات الانتظار المتوقعة من النظام المتكامل؟",
+                            options: [
+                                "50%",
+                                "70%",
+                                "90%",
+                                "100%"
+                            ],
+                            correct: 2
+                        },
+                        {
+                            question: "أي من التالي ليس من تطبيقات بيور هيلث الذكية؟",
+                            options: [
+                                "تطبيق المرضى",
+                                "تطبيق الأطباء",
+                                "تطبيق الألعاب",
+                                "تطبيق المستثمرين"
+                            ],
+                            correct: 2
+                        }
+                    ]
+                },
+                {
+                    moduleId: 6,
+                    questions: [
+                        {
+                            question: "ما هي الخاصية الأساسية للمجتمع المحلي في فوة؟",
+                            options: [
+                                "فقر مالي",
+                                "ثراء مالي مع قلة الوعي الاستثماري",
+                                "وعي استثماري عالي",
+                                "رفض كامل للخدمات الطبية"
+                            ],
+                            correct: 1
+                        },
+                        {
+                            question: "ما هي أفضل استراتيجية للتعامل مع المجتمع المحلي؟",
+                            options: [
+                                "التدرج في التعريف بالخدمات",
+                                "الإعلانات المكثفة",
+                                "تجاهل مقاومة التغيير",
+                                "التركيز على الأسعار المنخفضة فقط"
+                            ],
+                            correct: 0
+                        }
+                    ]
+                },
+                {
+                    moduleId: 7,
+                    questions: [
+                        {
+                            question: "في أي مرحلة يتم الطرح في البورصة المصرية؟",
+                            options: [
+                                "المرحلة الأولى (2024)",
+                                "المرحلة الثانية (2025)",
+                                "المرحلة الثالثة (2026)",
+                                "المرحلة الرابعة (2027)"
+                            ],
+                            correct: 2
+                        },
+                        {
+                            question: "ما هي القيمة السوقية المتوقعة عند الطرح؟",
+                            options: [
+                                "15 مليون جنيه",
+                                "30 مليون جنيه",
+                                "50 مليون جنيه",
+                                "100 مليون جنيه"
+                            ],
+                            correct: 2
+                        }
+                    ]
+                },
+                {
+                    moduleId: 8,
+                    questions: [
+                        {
+                            question: "ما هو الحد الأدنى لرأس المال المطلوب للطرح في البورصة؟",
+                            options: [
+                                "5 مليون جنيه",
+                                "10 مليون جنيه",
+                                "15 مليون جنيه",
+                                "20 مليون جنيه"
+                            ],
+                            correct: 1
+                        },
+                        {
+                            question: "كم سنة من الأرباح الموثقة مطلوبة للطرح؟",
+                            options: [
+                                "سنة واحدة",
+                                "سنتين",
+                                "3 سنوات",
+                                "5 سنوات"
+                            ],
+                            correct: 2
+                        }
+                    ]
+                }
+            ]
+        };
+
+        // State Management
+        let currentModule = null;
+        let currentLesson = null;
+        let completedModules = [];
+        let userProgress = {
+            completedLessons: [],
+            assessmentScores: {},
+            totalProgress: 0
+        };
+        let userData = {
+            name: '',
+            email: '',
+            phone: ''
+        };
+
+        // Initialize Application
+        function initializeApp() {
+            loadUserProgress();
+            loadUserData();
+            
+            if (!userData.name) {
+                showRegistrationModal();
+            } else {
+                updateUserDisplay();
+            }
+            
+            showWelcome();
+            updateProgress();
+        }
+
+        // Show Registration Modal
+        function showRegistrationModal() {
+            document.getElementById('registrationModal').style.display = 'flex';
+        }
+
+        // Handle Registration Form
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            userData.name = document.getElementById('userName').value.trim();
+            userData.email = document.getElementById('userEmail').value.trim();
+            userData.phone = document.getElementById('userPhone').value.trim();
+            
+            if (userData.name) {
+                saveUserData();
+                updateUserDisplay();
+                document.getElementById('registrationModal').style.display = 'none';
+                showNotification('مرحباً بك ' + userData.name + '! 🎉', 'success');
+            }
+        });
+
+        // Update User Display
+        function updateUserDisplay() {
+            const initial = userData.name ? userData.name.charAt(0) : 'م';
+            document.getElementById('navAvatar').textContent = initial;
+            document.getElementById('profileAvatar').textContent = initial;
+            document.getElementById('profileName').textContent = userData.name || 'مستخدم';
+            document.getElementById('profileEmail').textContent = userData.email || '-';
+        }
+
+        // Show Profile
+        function showProfile() {
+            updateUserDisplay();
+            document.getElementById('profileProgress').textContent = userProgress.totalProgress + '%';
+            document.getElementById('profileProgressBar').style.width = userProgress.totalProgress + '%';
+            document.getElementById('completedLessonsCount').textContent = userProgress.completedLessons.length;
+            document.getElementById('completedModulesCount').textContent = completedModules.length;
+            
+            // Update earned certificates
+            const certificatesDiv = document.getElementById('earnedCertificates');
+            if (completedModules.length > 0) {
+                certificatesDiv.innerHTML = completedModules.map(moduleId => {
+                    const module = trainingData.modules.find(m => m.id === moduleId);
+                    return `<div class="flex items-center space-x-2 space-x-reverse text-amber-700">
+                        <span>🏆</span>
+                        <span>${module.title}</span>
+                    </div>`;
+                }).join('');
+            } else {
+                certificatesDiv.innerHTML = '<p class="text-amber-600 text-sm">لم تحصل على شهادات بعد</p>';
+            }
+            
+            document.getElementById('profileModal').style.display = 'flex';
+        }
+
+        // Close Profile
+        function closeProfile() {
+            document.getElementById('profileModal').style.display = 'none';
+        }
+
+        // Reset Progress
+        function resetProgress() {
+            if (confirm('هل أنت متأكد من إعادة تعيين كل التقدم؟ لا يمكن التراجع عن هذا الإجراء.')) {
+                userProgress = {
+                    completedLessons: [],
+                    assessmentScores: {},
+                    totalProgress: 0
+                };
+                completedModules = [];
+                saveUserProgress();
+                updateProgress();
+                closeProfile();
+                showNotification('تم إعادة تعيين التقدم', 'info');
+            }
+        }
+
+        // Show Welcome Screen
+        function showWelcome() {
+            document.getElementById('welcomeSection').style.display = 'block';
+            document.getElementById('modulesGrid').style.display = 'none';
+            document.getElementById('lessonContent').classList.add('hidden');
+            document.getElementById('assessmentSection').classList.add('hidden');
+            document.getElementById('certificateSection').classList.add('hidden');
+            document.getElementById('finalCertificateSection').classList.add('hidden');
+        }
+
+        // Start Training
+        function startTraining() {
+            if (!userData.name) {
+                showRegistrationModal();
+                return;
+            }
+            document.getElementById('welcomeSection').style.display = 'none';
+            showModulesGrid();
+        }
+
+        // Show Overview
+        function showOverview() {
+            if (!userData.name) {
+                showRegistrationModal();
+                return;
+            }
+            document.getElementById('welcomeSection').style.display = 'none';
+            showModulesGrid();
+        }
+
+        // Show Modules Grid
+        function showModulesGrid() {
+            const grid = document.getElementById('modulesGrid');
+            grid.innerHTML = '';
+            
+            // Check if all modules are completed
+            if (completedModules.length === trainingData.modules.length) {
+                // Add final certificate card
+                const finalCard = document.createElement('div');
+                finalCard.className = 'col-span-full bg-gradient-to-r from-amber-400 to-amber-600 rounded-2xl shadow-lg p-8 text-white text-center cursor-pointer hover:shadow-xl transition-all';
+                finalCard.innerHTML = `
+                    <div class="text-6xl mb-4">🎓</div>
+                    <h3 class="text-2xl font-bold mb-2">مبروك! أكملت جميع الوحدات</h3>
+                    <p class="mb-4">اضغط هنا للحصول على شهادة سفير بيور هيلث المعتمد</p>
+                    <button class="bg-white text-amber-600 px-6 py-3 rounded-xl font-bold hover:bg-gray-100 transition-colors">
+                        🏆 احصل على الشهادة النهائية
+                    </button>
+                `;
+                finalCard.addEventListener('click', showFinalCertificate);
+                grid.appendChild(finalCard);
+            }
+            
+            trainingData.modules.forEach((module, index) => {
+                const isCompleted = completedModules.includes(module.id);
+                const isLocked = index > 0 && !completedModules.includes(trainingData.modules[index - 1].id);
+                
+                const moduleCard = document.createElement('div');
+                moduleCard.className = `module-card bg-white rounded-2xl shadow-lg border border-gray-200 p-6 cursor-pointer transition-all duration-300 ${isLocked ? 'opacity-50' : 'hover:shadow-xl'}`;
+                
+                moduleCard.innerHTML = `
+                    <div class="text-center">
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-r ${module.color} flex items-center justify-center text-white text-2xl shadow-lg">
+                            ${isLocked ? '🔒' : module.icon}
+                        </div>
+                        <h3 class="font-bold text-lg text-gray-800 mb-2">${module.title}</h3>
+                        <p class="text-sm text-gray-600 mb-4">${module.description}</p>
+                        <div class="flex items-center justify-between text-xs text-gray-500">
+                            <span>${module.lessons.length} دروس</span>
+                            ${isCompleted ? '<span class="text-green-600 font-bold">✅ مكتمل</span>' : '<span>غير مكتمل</span>'}
+                        </div>
+                    </div>
+                `;
+                
+                if (!isLocked) {
+                    moduleCard.addEventListener('click', () => openModule(module));
+                }
+                
+                grid.appendChild(moduleCard);
+            });
+            
+            grid.style.display = 'grid';
+            document.getElementById('lessonContent').classList.add('hidden');
+            document.getElementById('assessmentSection').classList.add('hidden');
+            document.getElementById('certificateSection').classList.add('hidden');
+            document.getElementById('finalCertificateSection').classList.add('hidden');
+        }
+
+        // Open Module
+        function openModule(module) {
+            currentModule = module;
+            showLessonsList(module);
+        }
+
+        // Show Lessons List
+        function showLessonsList(module) {
+            const content = document.getElementById('lessonContent');
+            const header = document.getElementById('lessonHeader');
+            const body = document.getElementById('lessonBody');
+            
+            header.innerHTML = `
+                <div class="flex items-center justify-between flex-wrap gap-4">
+                    <div class="flex items-center space-x-4 space-x-reverse">
+                        <div class="w-12 h-12 rounded-full bg-white bg-opacity-20 flex items-center justify-center text-2xl">
+                            ${module.icon}
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold">${module.title}</h2>
+                            <p class="text-emerald-100">${module.description}</p>
+                        </div>
+                    </div>
+                    <button onclick="showModulesGrid()" class="bg-white bg-opacity-20 text-white px-4 py-2 rounded-lg hover:bg-opacity-30 transition-colors">
+                        ← العودة للوحدات
+                    </button>
+                </div>
+            `;
+            
+            body.innerHTML = `
+                <div class="space-y-4">
+                    <h3 class="text-xl font-bold text-gray-800 mb-6">دروس الوحدة:</h3>
+                    ${module.lessons.map((lesson, index) => `
+                        <div class="bg-gray-50 rounded-xl p-6 border border-gray-200 hover:border-emerald-300 transition-colors cursor-pointer" onclick="openLesson(${module.id}, ${lesson.id})">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-4 space-x-reverse">
+                                    <div class="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center">
+                                        ${lesson.type === 'video' ? '🎥' : lesson.type === 'audio' ? '🎧' : '📖'}
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-800">${lesson.title}</h4>
+                                        <p class="text-sm text-gray-600">مدة الدرس: ${lesson.duration}</p>
+                                    </div>
+                                </div>
+                                <div class="text-emerald-600">
+                                    ${userProgress.completedLessons.includes(`${module.id}-${lesson.id}`) ? '✅' : '▶️'}
+                                </div>
+                            </div>
+                        </div>
+                    `).join('')}
+                    
+                    <div class="mt-8 pt-6 border-t border-gray-200">
+                        <button onclick="startAssessment(${module.id})" class="w-full bg-blue-600 text-white py-4 rounded-xl font-bold hover:bg-blue-700 transition-colors">
+                            📝 اختبار الوحدة
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('modulesGrid').style.display = 'none';
+            content.classList.remove('hidden');
+        }
+
+        // Open Lesson
+        function openLesson(moduleId, lessonId) {
+            const module = trainingData.modules.find(m => m.id === moduleId);
+            const lesson = module.lessons.find(l => l.id === lessonId);
+            currentLesson = lesson;
+            currentModule = module;
+            
+            const body = document.getElementById('lessonBody');
+            body.innerHTML = `
+                <div class="max-w-4xl mx-auto">
+                    <div class="mb-6">
+                        <div class="flex items-center space-x-2 space-x-reverse text-sm text-gray-500 mb-2">
+                            <span>${lesson.type === 'video' ? '🎥 فيديو' : lesson.type === 'audio' ? '🎧 صوتي' : '📖 نصي'}</span>
+                            <span>•</span>
+                            <span>${lesson.duration}</span>
+                        </div>
+                        <h1 class="text-3xl font-bold text-gray-800">${lesson.title}</h1>
+                    </div>
+                    
+                    <div class="prose prose-lg max-w-none">
+                        ${lesson.content}
+                    </div>
+                    
+                    <div class="mt-12 flex justify-between items-center pt-8 border-t border-gray-200">
+                        <button onclick="showLessonsList(currentModule)" class="flex items-center space-x-2 space-x-reverse text-gray-600 hover:text-gray-800 font-bold">
+                            <span>←</span>
+                            <span>العودة للدروس</span>
+                        </button>
+                        <button onclick="completeLesson(${moduleId}, ${lessonId})" class="bg-emerald-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-emerald-700 transition-colors">
+                            ✅ إتمام الدرس
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Complete Lesson
+        function completeLesson(moduleId, lessonId) {
+            const lessonKey = `${moduleId}-${lessonId}`;
+            if (!userProgress.completedLessons.includes(lessonKey)) {
+                userProgress.completedLessons.push(lessonKey);
+                updateProgress();
+                saveUserProgress();
+                
+                showNotification('تم إتمام الدرس بنجاح! 🎉', 'success');
+            }
+            
+            showLessonsList(currentModule);
+        }
+
+        // Start Assessment
+        function startAssessment(moduleId) {
+            const assessment = trainingData.assessments.find(a => a.moduleId === moduleId);
+            if (!assessment) {
+                showNotification('الاختبار غير متوفر حالياً', 'info');
+                return;
+            }
+            
+            const section = document.getElementById('assessmentSection');
+            const container = document.getElementById('quizContainer');
+            
+            container.innerHTML = `
+                <div class="space-y-6">
+                    ${assessment.questions.map((q, index) => `
+                        <div class="bg-gray-50 p-6 rounded-xl border border-gray-200">
+                            <h4 class="font-bold text-lg text-gray-800 mb-4">${index + 1}. ${q.question}</h4>
+                            <div class="space-y-2">
+                                ${q.options.map((option, optIndex) => `
+                                    <label class="flex items-center space-x-3 space-x-reverse cursor-pointer p-3 rounded-lg hover:bg-white transition-colors">
+                                        <input type="radio" name="question-${index}" value="${optIndex}" class="text-emerald-600 w-5 h-5">
+                                        <span class="text-gray-700">${option}</span>
+                                    </label>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `).join('')}
+                    
+                    <div class="flex justify-between pt-6">
+                        <button onclick="showLessonsList(currentModule)" class="bg-gray-200 text-gray-700 px-8 py-4 rounded-xl font-bold hover:bg-gray-300 transition-colors">
+                            ← العودة للدروس
+                        </button>
+                        <button onclick="submitAssessment(${moduleId})" class="bg-blue-600 text-white px-12 py-4 rounded-xl font-bold hover:bg-blue-700 transition-colors text-lg">
+                            📤 إرسال الإجابات
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('lessonContent').classList.add('hidden');
+            section.classList.remove('hidden');
+        }
+
+        // Submit Assessment
+        function submitAssessment(moduleId) {
+            const assessment = trainingData.assessments.find(a => a.moduleId === moduleId);
+            let score = 0;
+            let totalQuestions = assessment.questions.length;
+            let allAnswered = true;
+            
+            assessment.questions.forEach((q, index) => {
+                const selectedAnswer = document.querySelector(`input[name="question-${index}"]:checked`);
+                if (!selectedAnswer) {
+                    allAnswered = false;
+                } else if (parseInt(selectedAnswer.value) === q.correct) {
+                    score++;
+                }
+            });
+            
+            if (!allAnswered) {
+                showNotification('يرجى الإجابة على جميع الأسئلة', 'warning');
+                return;
+            }
+            
+            const percentage = Math.round((score / totalQuestions) * 100);
+            userProgress.assessmentScores[moduleId] = percentage;
+            
+            if (percentage >= 70) {
+                if (!completedModules.includes(moduleId)) {
+                    completedModules.push(moduleId);
+                }
+                showCertificate(moduleId, percentage);
+            } else {
+                showNotification(`درجتك: ${percentage}%. تحتاج 70% على الأقل للنجاح. حاول مرة أخرى!`, 'warning');
+            }
+            
+            updateProgress();
+            saveUserProgress();
+        }
+
+        // Show Certificate
+        function showCertificate(moduleId, score) {
+            const section = document.getElementById('certificateSection');
+            const module = trainingData.modules.find(m => m.id === moduleId);
+            
+            document.getElementById('certificateName').textContent = userData.name || 'المتدرب';
+            document.getElementById('certificateModule').textContent = module.title;
+            document.getElementById('certificateDate').textContent = new Date().toLocaleDateString('ar-EG');
+            document.getElementById('certificateGrade').textContent = score >= 90 ? 'ممتاز' : score >= 80 ? 'جيد جداً' : 'جيد';
+            
+            document.getElementById('assessmentSection').classList.add('hidden');
+            section.classList.remove('hidden');
+            
+            showNotification('مبروك! لقد نجحت في الاختبار 🎉', 'success');
+        }
+
+        // Show Final Certificate
+        function showFinalCertificate() {
+            const section = document.getElementById('finalCertificateSection');
+            
+            // Calculate average score
+            const scores = Object.values(userProgress.assessmentScores);
+            const avgScore = scores.length > 0 ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : 0;
+            
+            document.getElementById('finalCertificateName').textContent = userData.name || 'المتدرب';
+            document.getElementById('finalCertificateDate').textContent = new Date().toLocaleDateString('ar-EG');
+            document.getElementById('finalCertificateGrade').textContent = avgScore >= 90 ? 'ممتاز' : avgScore >= 80 ? 'جيد جداً' : 'جيد';
+            
+            document.getElementById('modulesGrid').style.display = 'none';
+            section.classList.remove('hidden');
+        }
+
+        // Download Certificate
+        function downloadCertificate() {
+            const element = document.getElementById('certificateContent');
+            
+            html2canvas(element, {
+                scale: 2,
+                backgroundColor: '#ffffff',
+                useCORS: true
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = `شهادة_${currentModule.title}_${userData.name}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                showNotification('تم تحميل الشهادة بنجاح!', 'success');
+            }).catch(err => {
+                console.error('Error generating certificate:', err);
+                showNotification('حدث خطأ أثناء تحميل الشهادة', 'error');
+            });
+        }
+
+        // Download Final Certificate
+        function downloadFinalCertificate() {
+            const element = document.getElementById('finalCertificateContent');
+            
+            html2canvas(element, {
+                scale: 2,
+                backgroundColor: '#ffffff',
+                useCORS: true
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = `شهادة_سفير_بيور_هيلث_${userData.name}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                showNotification('تم تحميل الشهادة النهائية بنجاح!', 'success');
+            }).catch(err => {
+                console.error('Error generating certificate:', err);
+                showNotification('حدث خطأ أثناء تحميل الشهادة', 'error');
+            });
+        }
+
+        // Update Progress
+        function updateProgress() {
+            const totalLessons = trainingData.modules.reduce((acc, module) => acc + module.lessons.length, 0);
+            const completedLessons = userProgress.completedLessons.length;
+            const progressPercentage = Math.round((completedLessons / totalLessons) * 100);
+            
+            userProgress.totalProgress = progressPercentage;
+            
+            document.getElementById('progressPercent').textContent = `${progressPercentage}%`;
+            document.getElementById('progressText').textContent = `${completedModules.length} من ${trainingData.modules.length} وحدات`;
+            document.getElementById('progressBar').style.width = `${progressPercentage}%`;
+        }
+
+        // Show Notification
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 left-4 right-4 md:left-auto md:right-4 md:w-96 p-4 rounded-xl shadow-lg z-50 ${
+                type === 'success' ? 'bg-green-500 text-white' :
+                type === 'warning' ? 'bg-amber-500 text-white' :
+                type === 'error' ? 'bg-red-500 text-white' :
+                'bg-blue-500 text-white'
+            }`;
+            
+            notification.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <span class="font-bold">${message}</span>
+                    <button onclick="this.parentElement.parentElement.remove()" class="text-white hover:text-gray-200 mr-2">✕</button>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        // Save User Progress
+        function saveUserProgress() {
+            localStorage.setItem('pureHealthProgress', JSON.stringify({
+                completedLessons: userProgress.completedLessons,
+                assessmentScores: userProgress.assessmentScores,
+                completedModules: completedModules,
+                totalProgress: userProgress.totalProgress
+            }));
+        }
+
+        // Load User Progress
+        function loadUserProgress() {
+            const saved = localStorage.getItem('pureHealthProgress');
+            if (saved) {
+                const data = JSON.parse(saved);
+                userProgress.completedLessons = data.completedLessons || [];
+                userProgress.assessmentScores = data.assessmentScores || {};
+                completedModules = data.completedModules || [];
+                userProgress.totalProgress = data.totalProgress || 0;
+            }
+        }
+
+        // Save User Data
+        function saveUserData() {
+            localStorage.setItem('pureHealthUser', JSON.stringify(userData));
+        }
+
+        // Load User Data
+        function loadUserData() {
+            const saved = localStorage.getItem('pureHealthUser');
+            if (saved) {
+                userData = JSON.parse(saved);
+            }
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', initializeApp);
+    </script>
+</body>
+</html>
