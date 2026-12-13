@@ -196,6 +196,13 @@
             transform: scale(1.05);
         }
 
+
+        .mobile-bottom-nav { position: fixed; bottom: 58px; left: 0; right: 0; z-index: 45; background: rgba(255,255,255,.96); backdrop-filter: blur(16px); border-top: 1px solid #e5e7eb; display: grid; grid-template-columns: repeat(4, 1fr); padding: .35rem .5rem; box-shadow: 0 -8px 24px rgba(15,23,42,.08); }
+        .mobile-bottom-nav button { min-height: 48px; border-radius: 14px; color: #475569; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; font-weight:700; }
+        .mobile-bottom-nav button:active, .mobile-bottom-nav button:focus-visible { background:#ecfdf5; color:#047857; }
+        .mobile-bottom-nav span { font-size: 1.25rem; line-height:1; }
+        .mobile-bottom-nav small { font-size: .68rem; }
+        @media (max-width: 767px) { body { padding-bottom: 120px; } .container { width: 100%; } .modal-content { padding: 1.25rem; } h1,h2,h3 { text-wrap: pretty; } .certificate-container { padding: 1.25rem; } .certificate-container h3 { font-size: 1.7rem; } }
         @media print {
             .no-print {
                 display: none !important;
@@ -328,8 +335,13 @@
                     <h2 class="text-3xl md:text-4xl font-black mb-4">مرحباً بك في أكاديمية بيور هيلث 🎓</h2>
                     <p class="text-lg md:text-xl text-emerald-100 mb-6 max-w-3xl">
                         أنت على وشك البدء في رحلة تدريبية شاملة لتصبح سفيراً معتمداً لشركة بيور هيلث للاستثمار الطبي. 
-                        ستتعلم كل ما تحتاجه لتمثيل الشركة بأفضل صورة وتحقيق أهدافنا الاستثمارية والطبية في فوة وخارجها.
+                        ستتعلم فلسفة الاستثمار الطبي، تجربة الضيف، الجودة، التقنية، التواصل المسؤول، والتوسع المنضبط ضمن مسار عملي من 8 مراحل.
                     </p>
+                    <div class="grid md:grid-cols-3 gap-3 mb-6 text-sm">
+                        <div class="glass-effect rounded-xl p-4"><strong>مسار متدرج</strong><br><span class="text-emerald-100">8 مراحل · 24 درساً · 8 اختبارات</span></div>
+                        <div class="glass-effect rounded-xl p-4"><strong>تعلم عملي</strong><br><span class="text-emerald-100">نصوص، صوت، فيديو، وتمارين</span></div>
+                        <div class="glass-effect rounded-xl p-4"><strong>مسؤولية أولاً</strong><br><span class="text-emerald-100">لا وعود طبية أو استثمارية غير معتمدة</span></div>
+                    </div>
                     <div class="flex flex-wrap gap-4">
                         <button onclick="startTraining()" class="bg-amber-400 text-gray-900 px-8 py-4 rounded-xl font-bold hover:bg-amber-300 transition-all transform hover:scale-105 shadow-lg">
                             🚀 ابدأ التدريب الآن
@@ -348,12 +360,12 @@
                     <div class="text-gray-600">وحدات تدريبية</div>
                 </div>
                 <div class="bg-white rounded-2xl p-6 shadow-lg text-center stats-card">
-                    <div class="text-4xl font-bold text-blue-600">8</div>
-                    <div class="text-gray-600">دروس تفاعلية</div>
+                    <div class="text-4xl font-bold text-blue-600">24</div>
+                    <div class="text-gray-600">درساً متدرجاً</div>
                 </div>
                 <div class="bg-white rounded-2xl p-6 shadow-lg text-center stats-card">
                     <div class="text-4xl font-bold text-purple-600">8</div>
-                    <div class="text-gray-600">اختبارات</div>
+                    <div class="text-gray-600">اختبارات تطبيقية</div>
                 </div>
                 <div class="bg-white rounded-2xl p-6 shadow-lg text-center stats-card">
                     <div class="text-4xl font-bold text-amber-600">1</div>
@@ -480,6 +492,13 @@
         </div>
     </div>
 
+    <nav class="mobile-bottom-nav md:hidden" aria-label="التنقل السريع">
+        <button onclick="showWelcome()" aria-label="الرئيسية"><span>⌂</span><small>الرئيسية</small></button>
+        <button onclick="startTraining()" aria-label="المنهج"><span>▦</span><small>المنهج</small></button>
+        <button onclick="showModulesGrid()" aria-label="التقدم"><span>◔</span><small>تقدمي</small></button>
+        <button onclick="showProfile()" aria-label="الملف الشخصي"><span>◉</span><small>ملفي</small></button>
+    </nav>
+
     <!-- Progress Bar -->
     <div class="fixed bottom-0 left-0 right-0 bg-white shadow-lg border-t z-40">
         <div class="container mx-auto px-4 py-3">
@@ -496,635 +515,499 @@
     <script>
         // Training Data Structure
         const trainingData = {
-            modules: [
-                {
-                    id: 1,
-                    title: "الأساس الفلسفي والاستراتيجي",
-                    description: "فهم رؤية ورسالة بيور هيلث وموقعها في السوق",
-                    icon: "🎯",
-                    color: "from-blue-500 to-blue-600",
-                    lessons: [
+            "modules": [
                         {
-                            id: 1,
-                            title: "رؤية بيور هيلث 2030",
-                            type: "video",
-                            duration: "15 دقيقة",
-                            content: `
-                                <h3 class="text-2xl font-bold mb-4">رؤية بيور هيلث للمستقبل</h3>
-                                <div class="video-container mb-6">
-                                    <div class="video-placeholder">
-                                        <div class="text-center text-white">
-                                            <div class="text-6xl mb-4">▶️</div>
-                                            <p class="text-xl font-bold">فيديو: رؤية الشركة 2030</p>
-                                            <p class="text-sm opacity-75">مدة العرض: 15 دقيقة</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="prose prose-lg max-w-none">
-                                    <p class="text-lg leading-relaxed mb-4">
-                                        تهدف شركة بيور هيلث إلى أن تصبح الرائدة في مجال الاستثمار الطبي في مصر والشرق الأوسط. 
-                                        نحن نؤمن بأن الصحة استثمار وليس مجرد خدمة، ولذلك نعمل على بناء منظومة طبية متكاملة تجمع بين الجودة العالمية والأسعار التنافسية.
-                                    </p>
-                                    <h4 class="text-xl font-bold mb-3">أهدافنا الاستراتيجية:</h4>
-                                    <ul class="list-disc list-inside space-y-2 mb-6">
-                                        <li>إنشاء شبكة متكاملة من المرافق الطبية في فوة ومحافظة كفر الشيخ</li>
-                                        <li>تطبيق أحدث التقنيات والذكاء الاصطناعي في الخدمات الطبية</li>
-                                        <li>التحول إلى شركة مساهمة عامة خلال عامين</li>
-                                        <li>التوسع إقليمياً ودولياً</li>
-                                        <li>تحقيق عائد استثماري مستدام للمساهمين</li>
-                                    </ul>
-                                </div>
-                            `
+                                    "id": 1,
+                                    "title": "فلسفة بيور هيلث ونموذج الاستثمار الطبي",
+                                    "description": "فهم لماذا تُعامل الصحة كأثر اجتماعي واستثمار طويل الأجل",
+                                    "icon": "◈",
+                                    "color": "from-emerald-600 to-teal-600",
+                                    "estimatedHours": "60 دقيقة",
+                                    "outcomes": [
+                                                "شرح الفرق بين بيع خدمة طبية وبناء منظومة صحية",
+                                                "ربط جودة الرعاية بالاستدامة المالية",
+                                                "تحديد دور السفير وحدود مسؤوليته"
+                                    ],
+                                    "lessons": [
+                                                {
+                                                            "id": 1,
+                                                            "title": "الرؤية: الصحة قيمة إنسانية واستثمار مسؤول",
+                                                            "type": "text",
+                                                            "duration": "18 دقيقة",
+                                                            "content": "<h3 class=\"text-2xl font-bold mb-4\">الرؤية التي تحكم البرنامج</h3><p class=\"text-lg leading-relaxed mb-4\">ينطلق هذا المنهج من فكرة أن الاستثمار الطبي لا يقاس بعدد الأجهزة أو حجم المبنى فقط، بل بقدرته على تحسين تجربة الإنسان، رفع جودة القرار الطبي، وبناء مؤسسة تستمر وتتعلم.</p><div class=\"bg-emerald-50 border-r-4 border-emerald-500 p-5 mb-6\"><h4 class=\"font-bold text-emerald-800 mb-2\">مبدأ بيور هيلث التدريبي</h4><p class=\"text-emerald-700\">نمو صحي قابل للقياس: رعاية أفضل، تشغيل منضبط، معرفة متاحة، وقرارات استثمارية شفافة.</p></div><h4 class=\"text-xl font-bold mb-3\">مخرجات الدرس</h4><ul class=\"list-disc list-inside space-y-2\"><li>افهم أن العائد المالي نتيجة لمنظومة قيمة، وليس بديلاً عن سلامة المريض.</li><li>ميّز بين الرؤية طويلة الأجل والهدف التشغيلي قصير الأجل.</li><li>استخدم لغة دقيقة: نطمح، نخطط، نقيس، ولا نضمن ما لم تعتمد الأرقام.</li></ul>"
+                                                },
+                                                {
+                                                            "id": 2,
+                                                            "title": "الصحة كمنظومة: من الاحتياج إلى الأثر",
+                                                            "type": "audio",
+                                                            "duration": "12 دقيقة",
+                                                            "content": "<h3 class=\"text-2xl font-bold mb-4\">خريطة المنظومة الصحية</h3><p class=\"mb-4\">استمع إلى الدرس ثم ارسم دورة القيمة: احتياج المجتمع، خدمة مناسبة، تجربة آمنة، بيانات قابلة للتعلم، ثم استثمار يعيد تمويل التحسين.</p><div class=\"grid md:grid-cols-2 gap-4\"><div class=\"bg-blue-50 p-5 rounded-xl\"><h4 class=\"font-bold text-blue-800\">الأثر الصحي</h4><p class=\"text-sm text-blue-700\">وصول أسهل، معلومات أوضح، متابعة أفضل، وسلامة أعلى.</p></div><div class=\"bg-amber-50 p-5 rounded-xl\"><h4 class=\"font-bold text-amber-800\">الأثر الاستثماري</h4><p class=\"text-sm text-amber-700\">تشغيل كفء، مخاطر مفهومة، وقرارات مبنية على أدلة.</p></div></div>"
+                                                },
+                                                {
+                                                            "id": 3,
+                                                            "title": "دور سفير بيور هيلث وحدود المسؤولية",
+                                                            "type": "video",
+                                                            "duration": "10 دقائق",
+                                                            "content": "<h3 class=\"text-2xl font-bold mb-4\">السفير: ناقل ثقة لا بائع وعود</h3><p class=\"mb-4\">السفير يشرح الفكرة، يستمع، يوثق الاهتمام، ويوجه الشخص إلى القناة المختصة. لا يقدم تشخيصاً طبياً، ولا يَعِد بعائد، ولا يفسر عقداً أو لائحة دون اعتماد.</p><div class=\"bg-red-50 border-r-4 border-red-500 p-5\"><h4 class=\"font-bold text-red-800 mb-2\">توقف قبل أن تتحدث</h4><ul class=\"list-disc list-inside text-red-700 space-y-1\"><li>هل المعلومة معتمدة ومحدثة؟</li><li>هل أحتاج إحالة إلى طبيب أو مستشار مالي أو قانوني؟</li><li>هل أشرح الاحتمال والمخاطر بوضوح؟</li></ul></div>"
+                                                }
+                                    ]
                         },
                         {
-                            id: 2,
-                            title: "لماذا فوة؟ استراتيجية المحيط الأزرق",
-                            type: "text",
-                            duration: "20 دقيقة",
-                            content: `
-                                <h3 class="text-2xl font-bold mb-6">استراتيجية اختيار فوة كمقر رئيسي</h3>
-                                <div class="bg-emerald-50 border-r-4 border-emerald-500 p-6 mb-6">
-                                    <h4 class="font-bold text-emerald-800 mb-2">المحيط الأزرق مقابل المحيط الأحمر</h4>
-                                    <p class="text-emerald-700">
-                                        بينما تتنافس الشركات في العواصم الكبرى (المحيط الأحمر)، اخترنا فوة لنخلق سوقاً جديداً خالياً من المنافسة الشرسة (المحيط الأزرق).
-                                    </p>
-                                </div>
-                                <div class="grid md:grid-cols-2 gap-6 mb-6">
-                                    <div class="bg-red-50 p-6 rounded-xl border border-red-200">
-                                        <h5 class="font-bold text-red-800 mb-3">المحيط الأحمر (العواصم)</h5>
-                                        <ul class="text-red-700 space-y-1 text-sm">
-                                            <li>• منافسة شديدة</li>
-                                            <li>• تكاليف عالية</li>
-                                            <li>• هوامش ربح منخفضة</li>
-                                            <li>• صعوبة في التميز</li>
-                                        </ul>
-                                    </div>
-                                    <div class="bg-blue-50 p-6 rounded-xl border border-blue-200">
-                                        <h5 class="font-bold text-blue-800 mb-3">المحيط الأزرق (فوة)</h5>
-                                        <ul class="text-blue-700 space-y-1 text-sm">
-                                            <li>• سوق غير مستغل</li>
-                                            <li>• تكاليف معقولة</li>
-                                            <li>• هوامش ربح عالية</li>
-                                            <li>• ولاء العملاء المضمون</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            `
-                        }
-                    ]
-                },
-                {
-                    id: 2,
-                    title: "التسويق الطبي وتجربة المريض",
-                    description: "كيفية تحويل المريض إلى مروج للعلامة التجارية",
-                    icon: "🏥",
-                    color: "from-emerald-500 to-emerald-600",
-                    lessons: [
+                                    "id": 2,
+                                    "title": "تجربة الضيف والأخلاقيات الطبية",
+                                    "description": "تحويل كل تواصل إلى تجربة محترمة وآمنة وقابلة للتحسين",
+                                    "icon": "✚",
+                                    "color": "from-teal-600 to-cyan-600",
+                                    "estimatedHours": "65 دقيقة",
+                                    "outcomes": [
+                                                "تطبيق لغة الضيف والاستماع الفعال",
+                                                "تمييز الحدود بين التثقيف الطبي والنصيحة الطبية",
+                                                "معالجة الشكوى دون دفاعية"
+                                    ],
+                                    "lessons": [
+                                                {
+                                                            "id": 1,
+                                                            "title": "من المريض إلى الضيف: تصميم لحظة الثقة",
+                                                            "type": "text",
+                                                            "duration": "20 دقيقة",
+                                                            "content": "<h3 class=\"text-2xl font-bold mb-4\">الضيف يرى المنظومة من أول لحظة</h3><p class=\"mb-4\">المقصود بكلمة «ضيف» ليس تجاهل البعد الطبي، بل تذكير الفريق بأن الإنسان يأتي بقلق وأسئلة واحتياج إلى احترام واضح.</p><div class=\"space-y-3\"><div class=\"p-4 rounded-xl bg-emerald-50\"><strong>قبل الزيارة:</strong> معلومة واضحة، قناة وصول، وتوقعات واقعية.</div><div class=\"p-4 rounded-xl bg-blue-50\"><strong>أثناء الزيارة:</strong> تعريف، خصوصية، شرح مبسط، وتأكيد للفهم.</div><div class=\"p-4 rounded-xl bg-amber-50\"><strong>بعد الزيارة:</strong> تعليمات مكتوبة، قناة متابعة، وطلب ملاحظات.</div></div>"
+                                                },
+                                                {
+                                                            "id": 2,
+                                                            "title": "الاستماع والتواصل في المواقف الحساسة",
+                                                            "type": "audio",
+                                                            "duration": "15 دقيقة",
+                                                            "content": "<h3 class=\"text-2xl font-bold mb-4\">استمع قبل أن تشرح</h3><p class=\"mb-4\">في المواقف الصحية الحساسة، لا تكفي سرعة الرد. استخدم دورة «اسمع، لخّص، اسأل، وجّه».</p><ol class=\"list-decimal list-inside space-y-2\"><li>اسمع دون مقاطعة.</li><li>لخّص ما فهمته بلغة بسيطة.</li><li>اسأل عن الحاجة الفعلية.</li><li>وجّه إلى المختص أو الإجراء الصحيح.</li></ol><div class=\"mt-5 bg-gray-50 p-4 rounded-xl\"><strong>جملة عملية:</strong> «أفهم أن هذا الأمر مقلق. دعني أتأكد من احتياجك ثم أوصلك بالشخص المختص.»</div>"
+                                                },
+                                                {
+                                                            "id": 3,
+                                                            "title": "السلامة والخصوصية وعدم تقديم وعود",
+                                                            "type": "video",
+                                                            "duration": "12 دقيقة",
+                                                            "content": "<h3 class=\"text-2xl font-bold mb-4\">السلامة قبل الإقناع</h3><p class=\"mb-4\">أي محتوى تدريبي أو تسويقي يجب أن يحمي خصوصية الناس ويمنع التضليل. لا تطلب بيانات صحية إلا عبر قناة مصرح بها، ولا تصور أو تنشر حالة دون موافقة واضحة.</p><div class=\"grid md:grid-cols-2 gap-4\"><div class=\"border border-red-200 bg-red-50 p-4 rounded-xl\"><h4 class=\"font-bold text-red-800\">ممنوع</h4><p class=\"text-sm\">تشخيص عن بعد، ضمان نتيجة، نشر قصة مريض، أو مشاركة ملف في مجموعة غير مصرح بها.</p></div><div class=\"border border-green-200 bg-green-50 p-4 rounded-xl\"><h4 class=\"font-bold text-green-800\">مسموح</h4><p class=\"text-sm\">تثقيف عام، إحالة للمختص، توثيق موافقة، وشرح حدود الخدمة.</p></div></div>"
+                                                }
+                                    ]
+                        },
                         {
-                            id: 1,
-                            title: "فلسفة 'الضيف' وليس المريض",
-                            type: "text",
-                            duration: "25 دقيقة",
-                            content: `
-                                <h3 class="text-2xl font-bold mb-6">إعادة تعريف تجربة المريض</h3>
-                                <div class="bg-amber-50 border-r-4 border-amber-500 p-6 mb-6">
-                                    <h4 class="font-bold text-amber-800 mb-2">القاعدة الذهبية</h4>
-                                    <p class="text-amber-700 text-lg">
-                                        في بيور هيلث، كل من يدخل مرافقنا هو "ضيف" وليس مجرد مريض. الضيف يُكرم، يُسمع له، ولا يُترك منتظراً.
-                                    </p>
-                                </div>
-                                
-                                <h4 class="text-xl font-bold mb-4">بروتوكولات الخدمة المتميزة:</h4>
-                                
-                                <div class="space-y-6">
-                                    <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
-                                        <h5 class="font-bold text-emerald-600 mb-3 flex items-center">
-                                            <span class="w-8 h-8 bg-emerald-100 rounded-full flex items-center justify-center ml-3 text-sm">1</span>
-                                            قاعدة الـ 10 أقدام
-                                        </h5>
-                                        <p class="text-gray-700 mb-3">
-                                            أي موظف يمر بجانب ضيف على مسافة 10 أقدام يجب أن يبتسم ويحييه، حتى لو كان مشغولاً.
-                                        </p>
-                                    </div>
-                                    
-                                    <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
-                                        <h5 class="font-bold text-emerald-600 mb-3 flex items-center">
-                                            <span class="w-8 h-8 bg-emerald-100 rounded-full flex items-center justify-center ml-3 text-sm">2</span>
-                                            الاستجابة الفورية
-                                        </h5>
-                                        <p class="text-gray-700 mb-3">
-                                            الهاتف لا يرن أكثر من 3 مرات، والاستفسارات تُجاب فوراً أو يُحدد موعد للرد خلال ساعة.
-                                        </p>
-                                    </div>
-                                </div>
-                            `
-                        }
-                    ]
-                },
-                {
-                    id: 3,
-                    title: "فن التواصل مع المستثمرين",
-                    description: "مهارات الإقناع وبناء الثقة مع المستثمرين المحتملين",
-                    icon: "💼",
-                    color: "from-purple-500 to-purple-600",
-                    lessons: [
+                                    "id": 3,
+                                    "title": "الجودة وسلامة التشغيل الطبي",
+                                    "description": "تحويل الجودة من شعار إلى إجراءات ومؤشرات ومراجعة مستمرة",
+                                    "icon": "✓",
+                                    "color": "from-blue-600 to-indigo-600",
+                                    "estimatedHours": "70 دقيقة",
+                                    "outcomes": [
+                                                "فهم دورة التحسين المستمر",
+                                                "بناء قائمة تحقق تشغيلية",
+                                                "تصعيد المخاطر دون إخفاء أو تأخير"
+                                    ],
+                                    "lessons": [
+                                                {
+                                                            "id": 1,
+                                                            "title": "الجودة كنظام يومي",
+                                                            "type": "text",
+                                                            "duration": "22 دقيقة",
+                                                            "content": "<h3 class=\"text-2xl font-bold mb-4\">الجودة = طريقة عمل</h3><p class=\"mb-4\">الجودة لا تعني أن كل شيء مثالي؛ تعني أن لدينا معياراً واضحاً، نتحقق منه، نسجل الانحراف، ونتعلم منه.</p><div class=\"grid md:grid-cols-4 gap-3 text-center\"><div class=\"bg-blue-50 p-4 rounded-xl\"><b>خطط</b><br><small>معيار واضح</small></div><div class=\"bg-emerald-50 p-4 rounded-xl\"><b>نفّذ</b><br><small>إجراء موحد</small></div><div class=\"bg-amber-50 p-4 rounded-xl\"><b>تحقق</b><br><small>قياس ومراجعة</small></div><div class=\"bg-purple-50 p-4 rounded-xl\"><b>حسّن</b><br><small>إجراء تصحيحي</small></div></div>"
+                                                },
+                                                {
+                                                            "id": 2,
+                                                            "title": "قوائم التحقق وإدارة الحوادث",
+                                                            "type": "video",
+                                                            "duration": "16 دقيقة",
+                                                            "content": "<h3 class=\"text-2xl font-bold mb-4\">قائمة تحقق قصيرة تمنع خطأ كبيراً</h3><p class=\"mb-4\">صمم القائمة حول نقاط الخطر الفعلية: هوية الضيف، نظافة المساحة، سلامة الجهاز، اكتمال التعليمات، ومسار التصعيد.</p><ul class=\"list-disc list-inside space-y-2 bg-gray-50 p-5 rounded-xl\"><li>سجّل الواقعة كما حدثت، لا كما نتمنى أن تكون.</li><li>افصل بين معالجة الضيف وتحليل السبب الجذري.</li><li>لا تلوم الفرد قبل فهم النظام.</li><li>شارك الدروس المستفادة مع الفريق.</li></ul>"
+                                                },
+                                                {
+                                                            "id": 3,
+                                                            "title": "مؤشرات الخدمة التي تستحق القياس",
+                                                            "type": "text",
+                                                            "duration": "18 دقيقة",
+                                                            "content": "<h3 class=\"text-2xl font-bold mb-4\">اختر مؤشرات قليلة ومفيدة</h3><p class=\"mb-4\">لا نحتاج عشرات الأرقام. نحتاج مؤشرات تربط تجربة الضيف بالسلامة والتشغيل.</p><div class=\"overflow-x-auto\"><table class=\"w-full text-sm\"><tr class=\"bg-emerald-100\"><th class=\"p-3 text-right\">المجال</th><th class=\"p-3 text-right\">سؤال القياس</th><th class=\"p-3 text-right\">الإجراء عند الانحراف</th></tr><tr><td class=\"p-3\">الوصول</td><td class=\"p-3\">هل وجد الضيف القناة الصحيحة؟</td><td class=\"p-3\">تحسين الرسالة أو المسار</td></tr><tr class=\"bg-gray-50\"><td class=\"p-3\">الانتظار</td><td class=\"p-3\">أين يتكرر التأخير؟</td><td class=\"p-3\">إعادة توزيع العمل</td></tr><tr><td class=\"p-3\">السلامة</td><td class=\"p-3\">ما المخاطر المتكررة؟</td><td class=\"p-3\">تصعيد ومراجعة فورية</td></tr></table></div>"
+                                                }
+                                    ]
+                        },
                         {
-                            id: 1,
-                            title: "لغة الأرقام والعائد الاستثماري",
-                            type: "text",
-                            duration: "30 دقيقة",
-                            content: `
-                                <h3 class="text-2xl font-bold mb-6">التحدث بلغة المستثمر</h3>
-                                <div class="bg-purple-50 border-r-4 border-purple-500 p-6 mb-6">
-                                    <h4 class="font-bold text-purple-800 mb-2">القاعدة الأساسية</h4>
-                                    <p class="text-purple-700">
-                                        المستثمر لا يهتم بالكلام العاطفي، بل بالأرقام الواضحة والعائد المضمون والمخاطر المحسوبة.
-                                    </p>
-                                </div>
-                                
-                                <h4 class="text-xl font-bold mb-4">نموذج العرض الاستثماري:</h4>
-                                
-                                <div class="grid md:grid-cols-2 gap-6 mb-6">
-                                    <div class="bg-white border border-gray-200 rounded-xl p-6">
-                                        <h5 class="font-bold text-emerald-600 mb-4">المشروع الحالي: مركز التحاليل</h5>
-                                        <div class="space-y-3 text-sm">
-                                            <div class="flex justify-between">
-                                                <span>رأس المال المطلوب:</span>
-                                                <span class="font-bold">2 مليون جنيه</span>
-                                            </div>
-                                            <div class="flex justify-between">
-                                                <span>العائد المتوقع سنوياً:</span>
-                                                <span class="font-bold text-green-600">35%</span>
-                                            </div>
-                                            <div class="flex justify-between">
-                                                <span>فترة الاسترداد:</span>
-                                                <span class="font-bold">3 سنوات</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    
-                                    <div class="bg-white border border-gray-200 rounded-xl p-6">
-                                        <h5 class="font-bold text-blue-600 mb-4">المشروع المستقبلي: المستشفى</h5>
-                                        <div class="space-y-3 text-sm">
-                                            <div class="flex justify-between">
-                                                <span>رأس المال المطلوب:</span>
-                                                <span class="font-bold">15 مليون جنيه</span>
-                                            </div>
-                                            <div class="flex justify-between">
-                                                <span>العائد المتوقع سنوياً:</span>
-                                                <span class="font-bold text-green-600">40%</span>
-                                            </div>
-                                            <div class="flex justify-between">
-                                                <span>فترة الاسترداد:</span>
-                                                <span class="font-bold">4 سنوات</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            `
-                        }
-                    ]
-                },
-                {
-                    id: 4,
-                    title: "معايير الرعاية الطبية العالمية",
-                    description: "تطبيق أعلى معايير الجودة في الخدمات الطبية",
-                    icon: "⚕️",
-                    color: "from-red-500 to-red-600",
-                    lessons: [
+                                    "id": 4,
+                                    "title": "التقنية والبيانات والذكاء الاصطناعي المسؤول",
+                                    "description": "استخدام التقنية لتقليل الاحتكاك وتحسين القرار مع حماية الخصوصية",
+                                    "icon": "⌁",
+                                    "color": "from-indigo-600 to-violet-600",
+                                    "estimatedHours": "60 دقيقة",
+                                    "outcomes": [
+                                                "تحديد حالات استخدام تقنية قابلة للقياس",
+                                                "فهم مبدأ الإنسان داخل الحلقة",
+                                                "حماية البيانات الصحية والتشغيلية"
+                                    ],
+                                    "lessons": [
+                                                {
+                                                            "id": 1,
+                                                            "title": "منصة رقمية تخدم رحلة الضيف",
+                                                            "type": "text",
+                                                            "duration": "18 دقيقة",
+                                                            "content": "<h3 class=\"text-2xl font-bold mb-4\">التقنية خلف الكواليس</h3><p class=\"mb-4\">يمكن للمنصة الرقمية أن توحد الحجز، التذكير، الاستفسار، المتابعة، والتقييم. القيمة ليست في التطبيق نفسه، بل في إزالة خطوة مربكة من رحلة الضيف.</p><div class=\"space-y-3\"><div class=\"p-4 rounded-xl bg-indigo-50\">اكتشف الاحتياج ← احجز أو استفسر ← تلقَّ الخدمة ← تابع النتيجة ← شارك الملاحظة</div><p class=\"text-sm text-gray-600\">في كل خطوة اسأل: ما البيانات الضرورية؟ من يملك صلاحية الوصول؟ وكيف نثبت أن الخطوة حسّنت التجربة؟</p></div>"
+                                                },
+                                                {
+                                                            "id": 2,
+                                                            "title": "الذكاء الاصطناعي مع الإنسان داخل الحلقة",
+                                                            "type": "audio",
+                                                            "duration": "14 دقيقة",
+                                                            "content": "<h3 class=\"text-2xl font-bold mb-4\">الذكاء الاصطناعي مساعد لا صاحب قرار منفرد</h3><p class=\"mb-4\">يمكن استخدام الذكاء الاصطناعي للفرز الأولي، تلخيص الملاحظات، اكتشاف الأنماط، أو تحسين الجدولة. لا يجوز أن يحل محل الطبيب أو المسؤول المخول في قرار حساس.</p><ol class=\"list-decimal list-inside space-y-2\"><li>حدد الهدف وحدود الاستخدام.</li><li>تحقق من جودة البيانات والانحياز.</li><li>اجعل المراجعة البشرية إلزامية في القرارات الحساسة.</li><li>سجل سبب القرار وإمكانية الرجوع عنه.</li></ol>"
+                                                },
+                                                {
+                                                            "id": 3,
+                                                            "title": "الخصوصية والحوكمة الرقمية",
+                                                            "type": "video",
+                                                            "duration": "12 دقيقة",
+                                                            "content": "<h3 class=\"text-2xl font-bold mb-4\">بيانات أقل، حماية أقوى</h3><p class=\"mb-4\">اجمع أقل قدر لازم، حدد مدة الاحتفاظ، استخدم صلاحيات حسب الدور، ودرّب الفريق على التصيد ومشاركة الملفات.</p><div class=\"bg-amber-50 border-r-4 border-amber-500 p-5\"><h4 class=\"font-bold text-amber-800 mb-2\">قاعدة عملية</h4><p class=\"text-amber-700\">إذا لم تستطع شرح سبب جمع البيانات ومن سيصل إليها، فلا تجمعها بعد.</p></div>"
+                                                }
+                                    ]
+                        },
                         {
-                            id: 1,
-                            title: "بروتوكولات الجودة والسلامة",
-                            type: "video",
-                            duration: "22 دقيقة",
-                            content: `
-                                <h3 class="text-2xl font-bold mb-6">معايير الجودة العالمية في بيور هيلث</h3>
-                                <div class="video-container mb-6">
-                                    <div class="video-placeholder">
-                                        <div class="text-center text-white">
-                                            <div class="text-6xl mb-4">🎥</div>
-                                            <p class="text-xl font-bold">فيديو تدريبي: بروتوكولات السلامة</p>
-                                            <p class="text-sm opacity-75">مدة العرض: 22 دقيقة</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                
-                                <h4 class="text-xl font-bold mb-4">المعايير الأساسية:</h4>
-                                <div class="grid md:grid-cols-2 gap-6">
-                                    <div class="space-y-4">
-                                        <div class="bg-white border border-gray-200 rounded-xl p-4">
-                                            <h5 class="font-bold text-red-600 mb-2">🔒 السلامة أولاً</h5>
-                                            <ul class="text-sm text-gray-600 space-y-1">
-                                                <li>• تعقيم شامل كل 30 دقيقة</li>
-                                                <li>• فحص الأجهزة يومياً</li>
-                                                <li>• تدريب الطوارئ شهرياً</li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                    <div class="space-y-4">
-                                        <div class="bg-white border border-gray-200 rounded-xl p-4">
-                                            <h5 class="font-bold text-green-600 mb-2">⭐ رضا المريض</h5>
-                                            <ul class="text-sm text-gray-600 space-y-1">
-                                                <li>• استطلاع رأي بعد كل زيارة</li>
-                                                <li>• متابعة ما بعد العلاج</li>
-                                                <li>• خط ساخن للشكاوى</li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                </div>
-                            `
-                        }
-                    ]
-                },
-                {
-                    id: 5,
-                    title: "التكنولوجيا والذكاء الاصطناعي",
-                    description: "دمج التقنيات الحديثة في الخدمات الطبية",
-                    icon: "🤖",
-                    color: "from-indigo-500 to-indigo-600",
-                    lessons: [
+                                    "id": 5,
+                                    "title": "السوق المحلي والشراكة مع المجتمع",
+                                    "description": "فهم فوة وكفر الشيخ من خلال الاستماع لا الافتراضات",
+                                    "icon": "⌂",
+                                    "color": "from-cyan-600 to-sky-600",
+                                    "estimatedHours": "55 دقيقة",
+                                    "outcomes": [
+                                                "تنفيذ مقابلة اكتشاف احتياج",
+                                                "بناء شراكات محلية مسؤولة",
+                                                "تجنب الصور النمطية والادعاءات غير المثبتة"
+                                    ],
+                                    "lessons": [
+                                                {
+                                                            "id": 1,
+                                                            "title": "الاستماع للسوق قبل تصميم الحل",
+                                                            "type": "text",
+                                                            "duration": "20 دقيقة",
+                                                            "content": "<h3 class=\"text-2xl font-bold mb-4\">السوق ليس رقماً فقط</h3><p class=\"mb-4\">المنهج الحالي يضع فوة كمجال تركيز. لكن فهم السوق يحتاج مقابلات وملاحظات وبيانات معتمدة، لا افتراض أن المجتمع متشابه أو أن الاحتياج واحد.</p><h4 class=\"font-bold mb-3\">أسئلة اكتشاف محايدة</h4><ul class=\"list-disc list-inside space-y-2\"><li>ما أكثر خطوة تربكك عند طلب خدمة صحية؟</li><li>ما الذي يجعلك تثق في مقدم الخدمة؟</li><li>ما القناة التي تفضلها للتذكير والمتابعة؟</li><li>ما الذي يمنعك من تجربة حل جديد؟</li></ul>"
+                                                },
+                                                {
+                                                            "id": 2,
+                                                            "title": "الثقة المحلية والتواصل المحترم",
+                                                            "type": "audio",
+                                                            "duration": "12 دقيقة",
+                                                            "content": "<h3 class=\"text-2xl font-bold mb-4\">الثقة تُبنى بالتكرار والوضوح</h3><p class=\"mb-4\">احترم اللغة المحلية والعلاقات الاجتماعية، لكن لا تستغلها للضغط. الشراكة الجيدة تشرح المنفعة والحدود وتترك مساحة لقرار مستقل.</p><div class=\"bg-emerald-50 p-5 rounded-xl\"><strong>افعل:</strong> عرّف نفسك، اذكر هدف اللقاء، اطلب الإذن، وأرسل ملخصاً مكتوباً.<br><strong>تجنب:</strong> التخويف، الإلحاح، أو استخدام اسم جهة دون تفويض.</div>"
+                                                },
+                                                {
+                                                            "id": 3,
+                                                            "title": "تصميم شراكة مجتمعية قابلة للقياس",
+                                                            "type": "text",
+                                                            "duration": "15 دقيقة",
+                                                            "content": "<h3 class=\"text-2xl font-bold mb-4\">من النشاط إلى أثر قابل للمراجعة</h3><p class=\"mb-4\">أي مبادرة مجتمعية يجب أن تملك هدفاً، شريكاً واضحاً، مدة، ومؤشراً بسيطاً. لا نعد بنتيجة صحية أو مالية لا نستطيع قياسها.</p><div class=\"grid md:grid-cols-3 gap-3\"><div class=\"bg-blue-50 p-4 rounded-xl\"><b>الهدف</b><p class=\"text-sm\">معلومة أو وصول أو متابعة</p></div><div class=\"bg-green-50 p-4 rounded-xl\"><b>الشريك</b><p class=\"text-sm\">مدرسة، جمعية، منشأة أو فريق</p></div><div class=\"bg-amber-50 p-4 rounded-xl\"><b>الدليل</b><p class=\"text-sm\">حضور، تقييم، إحالة أو تحسن موثق</p></div></div>"
+                                                }
+                                    ]
+                        },
                         {
-                            id: 1,
-                            title: "تطبيقات بيور هيلث الذكية",
-                            type: "text",
-                            duration: "20 دقيقة",
-                            content: `
-                                <h3 class="text-2xl font-bold mb-6">منظومة التطبيقات الذكية</h3>
-                                <div class="grid md:grid-cols-2 gap-6 mb-6">
-                                    <div class="bg-gradient-to-br from-blue-500 to-blue-600 text-white p-6 rounded-xl">
-                                        <h4 class="font-bold text-xl mb-3">📱 تطبيق المرضى</h4>
-                                        <ul class="space-y-2 text-sm">
-                                            <li>• حجز المواعيد الفوري</li>
-                                            <li>• تتبع النتائج والتقارير</li>
-                                            <li>• تذكير بالأدوية</li>
-                                            <li>• استشارات عن بُعد</li>
-                                        </ul>
-                                    </div>
-                                    <div class="bg-gradient-to-br from-green-500 to-green-600 text-white p-6 rounded-xl">
-                                        <h4 class="font-bold text-xl mb-3">👨‍⚕️ تطبيق الأطباء</h4>
-                                        <ul class="space-y-2 text-sm">
-                                            <li>• الملفات الطبية الإلكترونية</li>
-                                            <li>• مساعد ذكي للتشخيص</li>
-                                            <li>• جدولة العمليات</li>
-                                            <li>• التواصل مع الفريق</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            `
-                        }
-                    ]
-                },
-                {
-                    id: 6,
-                    title: "فهم السوق المحلي في فوة",
-                    description: "التعامل مع تحديات المجتمع الريفي والوعي الاستثماري",
-                    icon: "🏘️",
-                    color: "from-teal-500 to-teal-600",
-                    lessons: [
+                                    "id": 6,
+                                    "title": "الثقافة الاستثمارية والعرض المسؤول",
+                                    "description": "شرح قيمة المشروع ومخاطره دون وعود أو تضليل",
+                                    "icon": "◫",
+                                    "color": "from-amber-600 to-orange-600",
+                                    "estimatedHours": "75 دقيقة",
+                                    "outcomes": [
+                                                "شرح نموذج القيمة بلغة مفهومة",
+                                                "تمييز التثقيف عن التوصية الاستثمارية",
+                                                "التعامل مع سؤال العائد والمخاطر"
+                                    ],
+                                    "lessons": [
+                                                {
+                                                            "id": 1,
+                                                            "title": "من الفكرة إلى نموذج القيمة",
+                                                            "type": "text",
+                                                            "duration": "22 دقيقة",
+                                                            "content": "<h3 class=\"text-2xl font-bold mb-4\">ما الذي نبنيه فعلاً؟</h3><p class=\"mb-4\">ابدأ من المشكلة الصحية أو التشغيلية، ثم اشرح الحل، المستفيد، طريقة التشغيل، ما الذي يميز النموذج، وكيف ستُقاس النتيجة.</p><div class=\"bg-gray-50 p-5 rounded-xl space-y-2\"><p><b>المشكلة:</b> أين يوجد الاحتكاك أو النقص؟</p><p><b>الحل:</b> ما الخدمة أو البنية المقترحة؟</p><p><b>القدرة:</b> ما الموارد والخبرات اللازمة؟</p><p><b>القياس:</b> كيف نعرف أن الحل يعمل؟</p><p><b>المخاطر:</b> ما الذي قد يفشل وكيف نخففه؟</p></div>"
+                                                },
+                                                {
+                                                            "id": 2,
+                                                            "title": "العائد والمخاطر: لغة لا تضلل",
+                                                            "type": "video",
+                                                            "duration": "18 دقيقة",
+                                                            "content": "<h3 class=\"text-2xl font-bold mb-4\">لا يوجد عائد بلا مخاطرة</h3><p class=\"mb-4\">أي رقم مالي في المواد التدريبية السابقة يجب اعتباره مثالاً توضيحياً إلى أن يعتمد رسمياً. عند الحوار استخدم السيناريوهات، الافتراضات، وفترة القياس، واذكر احتمال الخسارة أو التأخير.</p><div class=\"bg-red-50 border-r-4 border-red-500 p-5\"><h4 class=\"font-bold text-red-800\">صياغات يجب تجنبها</h4><p class=\"text-red-700\">«عائد مضمون»، «لا توجد مخاطرة»، «الفرصة لن تتكرر»، «ستسترد أموالك حتماً».</p></div><div class=\"bg-green-50 p-5 rounded-xl mt-4\"><h4 class=\"font-bold text-green-800\">صياغة أفضل</h4><p class=\"text-green-700\">«هذه فرضية أولية تحتاج إلى مراجعة المستندات المعتمدة، والنتائج الفعلية قد تختلف.»</p></div>"
+                                                },
+                                                {
+                                                            "id": 3,
+                                                            "title": "محادثة المستثمر في خمس خطوات",
+                                                            "type": "text",
+                                                            "duration": "20 دقيقة",
+                                                            "content": "<h3 class=\"text-2xl font-bold mb-4\">محادثة واضحة وليست عرضاً ضاغطاً</h3><ol class=\"list-decimal list-inside space-y-3\"><li><b>افهم الهدف:</b> ما الذي يبحث عنه الطرف الآخر؟</li><li><b>اربط المشكلة:</b> لماذا تستحق المعالجة؟</li><li><b>اشرح النموذج:</b> كيف تعمل المنظومة؟</li><li><b>اعرض الدليل والافتراضات:</b> ما المتاح وما الذي ما زال قيد التحقق؟</li><li><b>اتفق على الخطوة التالية:</b> مستند، اجتماع مختص، أو لا شيء الآن.</li></ol>"
+                                                }
+                                    ]
+                        },
                         {
-                            id: 1,
-                            title: "خصائص المجتمع المحلي",
-                            type: "text",
-                            duration: "25 دقيقة",
-                            content: `
-                                <h3 class="text-2xl font-bold mb-6">فهم المجتمع المحلي في فوة</h3>
-                                <div class="bg-teal-50 border-r-4 border-teal-500 p-6 mb-6">
-                                    <h4 class="font-bold text-teal-800 mb-2">التحدي الأساسي</h4>
-                                    <p class="text-teal-700">
-                                        المجتمع المحلي في فوة يتميز بالثراء المالي ولكن يفتقر للوعي بالاستثمارات الحديثة، 
-                                        خاصة في القطاع الطبي والتكنولوجي.
-                                    </p>
-                                </div>
-                                
-                                <h4 class="text-xl font-bold mb-4">خصائص السوق المحلي:</h4>
-                                <div class="grid md:grid-cols-2 gap-6 mb-6">
-                                    <div class="bg-green-50 p-4 rounded-lg border border-green-200">
-                                        <h5 class="font-bold text-green-800 mb-2">💰 نقاط القوة</h5>
-                                        <ul class="text-green-700 text-sm space-y-1">
-                                            <li>• قوة شرائية عالية</li>
-                                            <li>• ولاء للعلامات المحلية</li>
-                                            <li>• تقدير للجودة العالية</li>
-                                        </ul>
-                                    </div>
-                                    <div class="bg-red-50 p-4 rounded-lg border border-red-200">
-                                        <h5 class="font-bold text-red-800 mb-2">⚠️ التحديات</h5>
-                                        <ul class="text-red-700 text-sm space-y-1">
-                                            <li>• مقاومة التغيير</li>
-                                            <li>• عدم فهم الاستثمار الطبي</li>
-                                            <li>• تفضيل الاستثمارات التقليدية</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            `
-                        }
-                    ]
-                },
-                {
-                    id: 7,
-                    title: "إدارة المشاريع والتوسع",
-                    description: "خطط التوسع المحلي والإقليمي للشركة",
-                    icon: "📈",
-                    color: "from-orange-500 to-orange-600",
-                    lessons: [
+                                    "id": 7,
+                                    "title": "التشغيل والتوسع والحوكمة",
+                                    "description": "تحويل الرؤية إلى نظام يمكن تشغيله وتكراره ومراجعته",
+                                    "icon": "↗",
+                                    "color": "from-orange-600 to-red-600",
+                                    "estimatedHours": "70 دقيقة",
+                                    "outcomes": [
+                                                "فهم التوسع المرحلي",
+                                                "توزيع الصلاحيات والمسؤوليات",
+                                                "ربط النمو بالحوكمة والقدرة التشغيلية"
+                                    ],
+                                    "lessons": [
+                                                {
+                                                            "id": 1,
+                                                            "title": "التوسع المرحلي لا القفزة العمياء",
+                                                            "type": "text",
+                                                            "duration": "20 دقيقة",
+                                                            "content": "<h3 class=\"text-2xl font-bold mb-4\">اختبر ثم وسّع</h3><p class=\"mb-4\">التوسع المسؤول يبدأ بنطاق يمكن مراقبته، يختبر الطلب والتشغيل والسلامة، ثم يوثق الدروس قبل نقل النموذج إلى موقع جديد.</p><div class=\"grid md:grid-cols-3 gap-3\"><div class=\"bg-blue-50 p-4 rounded-xl\"><b>تجربة</b><p class=\"text-sm\">نطاق محدود وهدف واضح</p></div><div class=\"bg-emerald-50 p-4 rounded-xl\"><b>تعلم</b><p class=\"text-sm\">بيانات ومراجعة من الفريق</p></div><div class=\"bg-amber-50 p-4 rounded-xl\"><b>تكرار</b><p class=\"text-sm\">إجراء موثق وقابل للتوسع</p></div></div>"
+                                                },
+                                                {
+                                                            "id": 2,
+                                                            "title": "الإجراءات الموحدة والتعلم التشغيلي",
+                                                            "type": "audio",
+                                                            "duration": "14 دقيقة",
+                                                            "content": "<h3 class=\"text-2xl font-bold mb-4\">ما يجب أن يعرفه الفريق قبل يوم التشغيل</h3><p class=\"mb-4\">الإجراء الموحد ليس ملفاً يُحفظ؛ هو طريقة متفق عليها مع مسؤول واضح، نقطة تحقق، ومسار استثناء عند حدوث مشكلة.</p><ul class=\"list-disc list-inside space-y-2\"><li>ما الخطوة؟</li><li>من المسؤول؟</li><li>ما الدليل على التنفيذ؟</li><li>متى نصعّد؟</li><li>كيف نراجع الإجراء بعد التعلم؟</li></ul>"
+                                                },
+                                                {
+                                                            "id": 3,
+                                                            "title": "الحوكمة والشفافية عند النمو",
+                                                            "type": "video",
+                                                            "duration": "16 دقيقة",
+                                                            "content": "<h3 class=\"text-2xl font-bold mb-4\">النمو يحتاج ضوابط أقوى</h3><p class=\"mb-4\">مع اتساع العمل، تصبح الصلاحيات والتقارير وتعارض المصالح وحماية البيانات موضوعات تشغيلية يومية، لا بنوداً شكلية.</p><div class=\"bg-purple-50 border-r-4 border-purple-500 p-5\"><h4 class=\"font-bold text-purple-800\">أسئلة الحوكمة</h4><ul class=\"list-disc list-inside text-purple-700 space-y-1\"><li>من يوافق؟ ومن ينفذ؟ ومن يراجع؟</li><li>كيف نعلن عن تضارب المصالح؟</li><li>كيف يصل الخطأ إلى صاحب القرار؟</li><li>كيف نحتفظ بسجل يمكن مراجعته؟</li></ul></div>"
+                                                }
+                                    ]
+                        },
                         {
-                            id: 1,
-                            title: "خارطة الطريق 2024-2026",
-                            type: "video",
-                            duration: "18 دقيقة",
-                            content: `
-                                <h3 class="text-2xl font-bold mb-6">استراتيجية التوسع المرحلي</h3>
-                                <div class="video-container mb-6">
-                                    <div class="video-placeholder">
-                                        <div class="text-center text-white">
-                                            <div class="text-6xl mb-4">📊</div>
-                                            <p class="text-xl font-bold">عرض تقديمي: خطة التوسع</p>
-                                            <p class="text-sm opacity-75">مدة العرض: 18 دقيقة</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                
-                                <h4 class="text-xl font-bold mb-4">المراحل الزمنية:</h4>
-                                <div class="space-y-6">
-                                    <div class="bg-blue-50 border-r-4 border-blue-500 p-6 rounded-lg">
-                                        <h5 class="font-bold text-blue-800 mb-3">المرحلة الأولى (2024): التأسيس</h5>
-                                        <ul class="text-blue-700 text-sm space-y-1">
-                                            <li>✅ إطلاق شبكة الصيدليات</li>
-                                            <li>✅ تشغيل معامل التحاليل</li>
-                                            <li>🔄 الاستحواذ على المستشفى</li>
-                                        </ul>
-                                    </div>
-                                    
-                                    <div class="bg-green-50 border-r-4 border-green-500 p-6 rounded-lg">
-                                        <h5 class="font-bold text-green-800 mb-3">المرحلة الثانية (2025): التوسع المحلي</h5>
-                                        <ul class="text-green-700 text-sm space-y-1">
-                                            <li>🎯 افتتاح فروع في قرى المحافظة</li>
-                                            <li>🎯 إطلاق خدمة التوصيل</li>
-                                            <li>🎯 برامج الفحص الدوري</li>
-                                        </ul>
-                                    </div>
-                                    
-                                    <div class="bg-purple-50 border-r-4 border-purple-500 p-6 rounded-lg">
-                                        <h5 class="font-bold text-purple-800 mb-3">المرحلة الثالثة (2026): الطرح العام</h5>
-                                        <ul class="text-purple-700 text-sm space-y-1">
-                                            <li>🚀 التحول لشركة مساهمة</li>
-                                            <li>🚀 الطرح في البورصة المصرية</li>
-                                            <li>🚀 التوسع في محافظات الدلتا</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            `
+                                    "id": 8,
+                                    "title": "التطبيق النهائي وشهادة سفير بيور هيلث",
+                                    "description": "دمج المعرفة في سلوك عملي وخطة عمل قابلة للقياس",
+                                    "icon": "★",
+                                    "color": "from-violet-600 to-fuchsia-600",
+                                    "estimatedHours": "75 دقيقة",
+                                    "outcomes": [
+                                                "تقديم رسالة بيور هيلث في دقيقتين",
+                                                "إدارة إحالة صحيحة أو استثمارية صحيحة",
+                                                "إعداد خطة 30 يوماً للسفير"
+                                    ],
+                                    "lessons": [
+                                                {
+                                                            "id": 1,
+                                                            "title": "ميثاق السفير: السلوك قبل الرسالة",
+                                                            "type": "text",
+                                                            "duration": "18 دقيقة",
+                                                            "content": "<h3 class=\"text-2xl font-bold mb-4\">الميثاق العملي</h3><div class=\"space-y-3\"><div class=\"p-4 bg-emerald-50 rounded-xl\">أقول الحقيقة كما أعرفها، وأصرّح بما لا أعرفه.</div><div class=\"p-4 bg-blue-50 rounded-xl\">أحمي خصوصية الضيف، وأحيل الأسئلة الحساسة للمختص.</div><div class=\"p-4 bg-amber-50 rounded-xl\">أقيس أثر نشاطي، ولا أخلط العلاقة الشخصية بالضغط.</div><div class=\"p-4 bg-purple-50 rounded-xl\">أتعلم من الملاحظات وأرفع المخاطر مبكراً.</div></div>"
+                                                },
+                                                {
+                                                            "id": 2,
+                                                            "title": "العرض المختصر: بيور هيلث في دقيقتين",
+                                                            "type": "video",
+                                                            "duration": "15 دقيقة",
+                                                            "content": "<h3 class=\"text-2xl font-bold mb-4\">قالب عرض قابل للتخصيص</h3><p class=\"mb-4\">«بيور هيلث تعمل على بناء منظومة استثمار طبي تركز على احتياج المجتمع وجودة الرعاية. نبدأ من فهم المشكلة، نصمم خدمة قابلة للتشغيل، نقيس التجربة والسلامة، ثم نوسع ما يثبت نجاحه. التفاصيل المالية والطبية تُراجع عبر القنوات المختصة والمستندات المعتمدة.»</p><p class=\"text-sm text-gray-600\">سجّل نفسك أثناء التدريب، ثم راجع: هل كنت واضحاً؟ هل ذكرت حدودك؟ هل تركت مساحة للأسئلة؟</p>"
+                                                },
+                                                {
+                                                            "id": 3,
+                                                            "title": "خطة السفير لأول 30 يوماً",
+                                                            "type": "audio",
+                                                            "duration": "20 دقيقة",
+                                                            "content": "<h3 class=\"text-2xl font-bold mb-4\">حوّل التعلم إلى ممارسة</h3><div class=\"grid md:grid-cols-2 gap-4\"><div class=\"bg-gray-50 p-5 rounded-xl\"><b>الأسبوع 1</b><p class=\"text-sm\">احفظ الرسالة، راجع القنوات، وحدد ما لا يجوز قوله.</p></div><div class=\"bg-gray-50 p-5 rounded-xl\"><b>الأسبوع 2</b><p class=\"text-sm\">نفّذ 5 محادثات استماع وسجل الأسئلة المتكررة.</p></div><div class=\"bg-gray-50 p-5 rounded-xl\"><b>الأسبوع 3</b><p class=\"text-sm\">اختبر إحالة واحدة صحيحة وراجع تجربة الطرف الآخر.</p></div><div class=\"bg-gray-50 p-5 rounded-xl\"><b>الأسبوع 4</b><p class=\"text-sm\">قدم تقرير تعلم من صفحة واحدة مع توصية قابلة للتنفيذ.</p></div></div>"
+                                                }
+                                    ]
                         }
-                    ]
-                },
-                {
-                    id: 8,
-                    title: "الإعداد للطرح في البورصة",
-                    description: "متطلبات التحول لشركة مساهمة عامة",
-                    icon: "📊",
-                    color: "from-pink-500 to-pink-600",
-                    lessons: [
-                        {
-                            id: 1,
-                            title: "متطلبات الحوكمة والشفافية",
-                            type: "text",
-                            duration: "35 دقيقة",
-                            content: `
-                                <h3 class="text-2xl font-bold mb-6">الاستعداد للطرح العام</h3>
-                                <div class="bg-pink-50 border-r-4 border-pink-500 p-6 mb-6">
-                                    <h4 class="font-bold text-pink-800 mb-2">الهدف الاستراتيجي</h4>
-                                    <p class="text-pink-700">
-                                        التحول من شركة ذات مسؤولية محدودة إلى شركة مساهمة عامة مدرجة في البورصة المصرية خلال عامين.
-                                    </p>
-                                </div>
-                                
-                                <h4 class="text-xl font-bold mb-4">متطلبات الطرح الأساسية:</h4>
-                                <div class="grid md:grid-cols-2 gap-6 mb-6">
-                                    <div class="bg-white border border-gray-200 rounded-xl p-4">
-                                        <h5 class="font-bold text-blue-600 mb-2">📊 المتطلبات المالية</h5>
-                                        <ul class="text-sm text-gray-600 space-y-1">
-                                            <li>• رأس مال لا يقل عن 10 مليون جنيه</li>
-                                            <li>• أرباح موثقة لمدة 3 سنوات</li>
-                                            <li>• قوائم مالية مراجعة</li>
-                                        </ul>
-                                    </div>
-                                    <div class="bg-white border border-gray-200 rounded-xl p-4">
-                                        <h5 class="font-bold text-green-600 mb-2">⚖️ متطلبات الحوكمة</h5>
-                                        <ul class="text-sm text-gray-600 space-y-1">
-                                            <li>• مجلس إدارة مستقل</li>
-                                            <li>• لجان متخصصة</li>
-                                            <li>• سياسات الإفصاح</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            `
-                        }
-                    ]
-                }
             ],
-            
-            assessments: [
-                {
-                    moduleId: 1,
-                    questions: [
+            "assessments": [
                         {
-                            question: "ما هي الاستراتيجية الأساسية وراء اختيار فوة كمقر رئيسي لبيور هيلث؟",
-                            options: [
-                                "قرب المؤسسين من المدينة",
-                                "استراتيجية المحيط الأزرق - سوق غير مستغل",
-                                "انخفاض تكاليف الإيجار",
-                                "توفر العمالة الماهرة"
-                            ],
-                            correct: 1
+                                    "moduleId": 1,
+                                    "questions": [
+                                                {
+                                                            "question": "ما العلاقة الصحيحة بين الصحة والاستثمار؟",
+                                                            "options": [
+                                                                        "الربح يلغي الحاجة للجودة",
+                                                                        "القيمة الصحية والتشغيل المستدام يدعمان الاستثمار",
+                                                                        "لا علاقة بينهما",
+                                                                        "الاستثمار أهم من المريض"
+                                                            ],
+                                                            "correct": 1
+                                                },
+                                                {
+                                                            "question": "ما دور السفير؟",
+                                                            "options": [
+                                                                        "تقديم تشخيص",
+                                                                        "ضمان العائد",
+                                                                        "شرح الفكرة والإحالة للمختص",
+                                                                        "توقيع العقود نيابة عن الشركة"
+                                                            ],
+                                                            "correct": 2
+                                                }
+                                    ]
                         },
                         {
-                            question: "ما هو الهدف الاستراتيجي لبيور هيلث خلال العامين القادمين؟",
-                            options: [
-                                "فتح فروع في القاهرة",
-                                "التحول إلى شركة مساهمة عامة",
-                                "بيع الشركة لمستثمر أجنبي",
-                                "التركيز على الصيدليات فقط"
-                            ],
-                            correct: 1
-                        }
-                    ]
-                },
-                {
-                    moduleId: 2,
-                    questions: [
-                        {
-                            question: "ما هي الفلسفة الأساسية في التعامل مع المرضى في بيور هيلث؟",
-                            options: [
-                                "معاملتهم كعملاء",
-                                "معاملتهم كمرضى",
-                                "معاملتهم كضيوف",
-                                "معاملتهم كمستثمرين"
-                            ],
-                            correct: 2
+                                    "moduleId": 2,
+                                    "questions": [
+                                                {
+                                                            "question": "ما أول خطوة في التواصل الحساس؟",
+                                                            "options": [
+                                                                        "المقاطعة",
+                                                                        "الاستماع",
+                                                                        "الضغط",
+                                                                        "نشر القصة"
+                                                            ],
+                                                            "correct": 1
+                                                },
+                                                {
+                                                            "question": "أي ممارسة صحيحة؟",
+                                                            "options": [
+                                                                        "ضمان النتيجة",
+                                                                        "جمع كل البيانات",
+                                                                        "حماية الخصوصية والإحالة للمختص",
+                                                                        "مشاركة الملف في مجموعة"
+                                                            ],
+                                                            "correct": 2
+                                                }
+                                    ]
                         },
                         {
-                            question: "ما هي قاعدة الـ 10 أقدام؟",
-                            options: [
-                                "المسافة بين الأسرّة في المستشفى",
-                                "الابتسام والتحية لأي ضيف على مسافة 10 أقدام",
-                                "المسافة بين الموظفين",
-                                "طول الممرات في المنشأة"
-                            ],
-                            correct: 1
-                        }
-                    ]
-                },
-                {
-                    moduleId: 3,
-                    questions: [
-                        {
-                            question: "ما هو العائد الاستثماري المتوقع سنوياً لمركز التحاليل؟",
-                            options: [
-                                "20%",
-                                "25%",
-                                "35%",
-                                "50%"
-                            ],
-                            correct: 2
+                                    "moduleId": 3,
+                                    "questions": [
+                                                {
+                                                            "question": "ما دورة التحسين؟",
+                                                            "options": [
+                                                                        "خطط ونفذ وتحقق وحسن",
+                                                                        "بع كل شيء",
+                                                                        "تجاهل الانحراف",
+                                                                        "غيّر الفريق فقط"
+                                                            ],
+                                                            "correct": 0
+                                                },
+                                                {
+                                                            "question": "ماذا نفعل عند حادث؟",
+                                                            "options": [
+                                                                        "نخفيه",
+                                                                        "نسجل ونصعّد ونتعلم",
+                                                                        "نلوم الشخص فوراً",
+                                                                        "نحذف الدليل"
+                                                            ],
+                                                            "correct": 1
+                                                }
+                                    ]
                         },
                         {
-                            question: "ما الذي يهتم به المستثمر بشكل أساسي؟",
-                            options: [
-                                "الكلام العاطفي",
-                                "الأرقام الواضحة والعائد المضمون",
-                                "القصص الملهمة",
-                                "الوعود المستقبلية"
-                            ],
-                            correct: 1
-                        }
-                    ]
-                },
-                {
-                    moduleId: 4,
-                    questions: [
-                        {
-                            question: "كم مرة يتم التعقيم الشامل في مرافق بيور هيلث؟",
-                            options: [
-                                "كل ساعة",
-                                "كل 30 دقيقة",
-                                "مرة يومياً",
-                                "مرتين يومياً"
-                            ],
-                            correct: 1
+                                    "moduleId": 4,
+                                    "questions": [
+                                                {
+                                                            "question": "ما دور الذكاء الاصطناعي المسؤول؟",
+                                                            "options": [
+                                                                        "بديل كامل للطبيب",
+                                                                        "مساعد مع مراجعة بشرية",
+                                                                        "قرار سري",
+                                                                        "جمع بيانات بلا حدود"
+                                                            ],
+                                                            "correct": 1
+                                                },
+                                                {
+                                                            "question": "ما قاعدة البيانات الأفضل؟",
+                                                            "options": [
+                                                                        "بيانات أكثر دائماً",
+                                                                        "أقل قدر لازم مع صلاحيات واضحة",
+                                                                        "مشاركة عامة",
+                                                                        "لا حاجة للحماية"
+                                                            ],
+                                                            "correct": 1
+                                                }
+                                    ]
                         },
                         {
-                            question: "ما هي وسيلة قياس رضا المريض؟",
-                            options: [
-                                "استطلاع رأي بعد كل زيارة",
-                                "مكالمة هاتفية شهرية",
-                                "استبيان سنوي",
-                                "لا يوجد قياس"
-                            ],
-                            correct: 0
-                        }
-                    ]
-                },
-                {
-                    moduleId: 5,
-                    questions: [
-                        {
-                            question: "ما هي نسبة تقليل أوقات الانتظار المتوقعة من النظام المتكامل؟",
-                            options: [
-                                "50%",
-                                "70%",
-                                "90%",
-                                "100%"
-                            ],
-                            correct: 2
+                                    "moduleId": 5,
+                                    "questions": [
+                                                {
+                                                            "question": "كيف نفهم السوق المحلي؟",
+                                                            "options": [
+                                                                        "بالافتراض",
+                                                                        "بالاستماع والملاحظة والبيانات",
+                                                                        "بالضغط",
+                                                                        "بتجاهل المجتمع"
+                                                            ],
+                                                            "correct": 1
+                                                },
+                                                {
+                                                            "question": "الشراكة المجتمعية الجيدة تحتاج؟",
+                                                            "options": [
+                                                                        "هدفاً وشريكاً ودليلاً",
+                                                                        "وعوداً كبيرة",
+                                                                        "بيانات شخصية",
+                                                                        "إخفاء المخاطر"
+                                                            ],
+                                                            "correct": 0
+                                                }
+                                    ]
                         },
                         {
-                            question: "أي من التالي ليس من تطبيقات بيور هيلث الذكية؟",
-                            options: [
-                                "تطبيق المرضى",
-                                "تطبيق الأطباء",
-                                "تطبيق الألعاب",
-                                "تطبيق المستثمرين"
-                            ],
-                            correct: 2
-                        }
-                    ]
-                },
-                {
-                    moduleId: 6,
-                    questions: [
-                        {
-                            question: "ما هي الخاصية الأساسية للمجتمع المحلي في فوة؟",
-                            options: [
-                                "فقر مالي",
-                                "ثراء مالي مع قلة الوعي الاستثماري",
-                                "وعي استثماري عالي",
-                                "رفض كامل للخدمات الطبية"
-                            ],
-                            correct: 1
+                                    "moduleId": 6,
+                                    "questions": [
+                                                {
+                                                            "question": "كيف نتحدث عن العائد؟",
+                                                            "options": [
+                                                                        "مضمون دائماً",
+                                                                        "بافتراضات ومخاطر معتمدة",
+                                                                        "دون مستندات",
+                                                                        "بالضغط"
+                                                            ],
+                                                            "correct": 1
+                                                },
+                                                {
+                                                            "question": "ما أفضل خطوة في محادثة المستثمر؟",
+                                                            "options": [
+                                                                        "فهم هدفه",
+                                                                        "إخفاء المخاطر",
+                                                                        "ضمان الربح",
+                                                                        "توقيع فوري"
+                                                            ],
+                                                            "correct": 0
+                                                }
+                                    ]
                         },
                         {
-                            question: "ما هي أفضل استراتيجية للتعامل مع المجتمع المحلي؟",
-                            options: [
-                                "التدرج في التعريف بالخدمات",
-                                "الإعلانات المكثفة",
-                                "تجاهل مقاومة التغيير",
-                                "التركيز على الأسعار المنخفضة فقط"
-                            ],
-                            correct: 0
-                        }
-                    ]
-                },
-                {
-                    moduleId: 7,
-                    questions: [
-                        {
-                            question: "في أي مرحلة يتم الطرح في البورصة المصرية؟",
-                            options: [
-                                "المرحلة الأولى (2024)",
-                                "المرحلة الثانية (2025)",
-                                "المرحلة الثالثة (2026)",
-                                "المرحلة الرابعة (2027)"
-                            ],
-                            correct: 2
+                                    "moduleId": 7,
+                                    "questions": [
+                                                {
+                                                            "question": "ما التوسع المسؤول؟",
+                                                            "options": [
+                                                                        "قفزة بلا اختبار",
+                                                                        "اختبر وتعلم ثم كرر",
+                                                                        "إلغاء الإجراءات",
+                                                                        "إخفاء الأخطاء"
+                                                            ],
+                                                            "correct": 1
+                                                },
+                                                {
+                                                            "question": "الحوكمة تتطلب؟",
+                                                            "options": [
+                                                                        "صلاحيات وتقارير ومراجعة",
+                                                                        "سرية مطلقة",
+                                                                        "شخصاً واحداً",
+                                                                        "لا سجلات"
+                                                            ],
+                                                            "correct": 0
+                                                }
+                                    ]
                         },
                         {
-                            question: "ما هي القيمة السوقية المتوقعة عند الطرح؟",
-                            options: [
-                                "15 مليون جنيه",
-                                "30 مليون جنيه",
-                                "50 مليون جنيه",
-                                "100 مليون جنيه"
-                            ],
-                            correct: 2
+                                    "moduleId": 8,
+                                    "questions": [
+                                                {
+                                                            "question": "ما أساس ميثاق السفير؟",
+                                                            "options": [
+                                                                        "الحقيقة والخصوصية والإحالة",
+                                                                        "الضغط",
+                                                                        "الوعد",
+                                                                        "التشخيص"
+                                                            ],
+                                                            "correct": 0
+                                                },
+                                                {
+                                                            "question": "ما مخرج البرنامج النهائي؟",
+                                                            "options": [
+                                                                        "رسالة وخطة 30 يوماً",
+                                                                        "وعد مالي",
+                                                                        "ملف طبي",
+                                                                        "قرار علاجي"
+                                                            ],
+                                                            "correct": 0
+                                                }
+                                    ]
                         }
-                    ]
-                },
-                {
-                    moduleId: 8,
-                    questions: [
-                        {
-                            question: "ما هو الحد الأدنى لرأس المال المطلوب للطرح في البورصة؟",
-                            options: [
-                                "5 مليون جنيه",
-                                "10 مليون جنيه",
-                                "15 مليون جنيه",
-                                "20 مليون جنيه"
-                            ],
-                            correct: 1
-                        },
-                        {
-                            question: "كم سنة من الأرباح الموثقة مطلوبة للطرح؟",
-                            options: [
-                                "سنة واحدة",
-                                "سنتين",
-                                "3 سنوات",
-                                "5 سنوات"
-                            ],
-                            correct: 2
-                        }
-                    ]
-                }
             ]
-        };
+};
 
         // State Management
         let currentModule = null;
@@ -1359,6 +1242,11 @@
             
             body.innerHTML = `
                 <div class="space-y-4">
+                    <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-5 mb-6">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-3"><h3 class="text-xl font-bold text-emerald-900">خريطة الوحدة</h3><span class="text-sm font-bold text-emerald-700">${module.estimatedHours || 'مسار تطبيقي'}</span></div>
+                        <p class="text-sm text-emerald-800 mb-3">بنهاية هذه الوحدة ستتمكن من:</p>
+                        <ul class="grid md:grid-cols-3 gap-2 text-sm text-emerald-800">${(module.outcomes || []).map(item => `<li class="bg-white/70 rounded-lg p-2">✓ ${item}</li>`).join('')}</ul>
+                    </div>
                     <h3 class="text-xl font-bold text-gray-800 mb-6">دروس الوحدة:</h3>
                     ${module.lessons.map((lesson, index) => `
                         <div class="lesson-card bg-gray-50 rounded-xl p-6 border border-gray-200 cursor-pointer" role="button" tabindex="0" aria-label="فتح الدرس: ${lesson.title}" onclick="openLesson(${module.id}, ${lesson.id})" onkeydown="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openLesson(${module.id}, ${lesson.id}); }">
