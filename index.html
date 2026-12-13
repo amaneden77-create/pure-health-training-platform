@@ -78,6 +78,40 @@
             justify-content: center;
             border-radius: 12px;
         }
+
+        .lesson-media {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+            background: #111827;
+            object-fit: contain;
+        }
+
+        .lesson-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .lesson-card:hover, .lesson-card:focus-within {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(16, 185, 129, 0.12);
+            border-color: #10b981;
+        }
+
+        .lesson-card:focus-visible, .module-card:focus-visible, button:focus-visible {
+            outline: 3px solid #f59e0b;
+            outline-offset: 3px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
         
         .audio-visualizer {
             display: flex;
@@ -1252,10 +1286,14 @@
             
             trainingData.modules.forEach((module, index) => {
                 const isCompleted = completedModules.includes(module.id);
-                const isLocked = index > 0 && !completedModules.includes(trainingData.modules[index - 1].id);
+                // جميع الوحدات متاحة للتصفح؛ الترتيب المقترح لا يمنع المستخدم من فتح أي وحدة.
+                const isLocked = false;
                 
                 const moduleCard = document.createElement('div');
-                moduleCard.className = `module-card bg-white rounded-2xl shadow-lg border border-gray-200 p-6 cursor-pointer transition-all duration-300 ${isLocked ? 'opacity-50' : 'hover:shadow-xl'}`;
+                moduleCard.className = 'module-card bg-white rounded-2xl shadow-lg border border-gray-200 p-6 cursor-pointer transition-all duration-300 hover:shadow-xl';
+                moduleCard.setAttribute('role', 'button');
+                moduleCard.setAttribute('tabindex', '0');
+                moduleCard.setAttribute('aria-label', `فتح الوحدة: ${module.title}`);
                 
                 moduleCard.innerHTML = `
                     <div class="text-center">
@@ -1271,14 +1309,19 @@
                     </div>
                 `;
                 
-                if (!isLocked) {
-                    moduleCard.addEventListener('click', () => openModule(module));
-                }
+                moduleCard.addEventListener('click', () => openModule(module));
+                moduleCard.addEventListener('keydown', (event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        openModule(module);
+                    }
+                });
                 
                 grid.appendChild(moduleCard);
             });
             
             grid.style.display = 'grid';
+            document.getElementById('welcomeSection').style.display = 'none';
             document.getElementById('lessonContent').classList.add('hidden');
             document.getElementById('assessmentSection').classList.add('hidden');
             document.getElementById('certificateSection').classList.add('hidden');
@@ -1318,7 +1361,7 @@
                 <div class="space-y-4">
                     <h3 class="text-xl font-bold text-gray-800 mb-6">دروس الوحدة:</h3>
                     ${module.lessons.map((lesson, index) => `
-                        <div class="bg-gray-50 rounded-xl p-6 border border-gray-200 hover:border-emerald-300 transition-colors cursor-pointer" onclick="openLesson(${module.id}, ${lesson.id})">
+                        <div class="lesson-card bg-gray-50 rounded-xl p-6 border border-gray-200 cursor-pointer" role="button" tabindex="0" aria-label="فتح الدرس: ${lesson.title}" onclick="openLesson(${module.id}, ${lesson.id})" onkeydown="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openLesson(${module.id}, ${lesson.id}); }">
                             <div class="flex items-center justify-between">
                                 <div class="flex items-center space-x-4 space-x-reverse">
                                     <div class="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center">
@@ -1345,13 +1388,74 @@
             `;
             
             document.getElementById('modulesGrid').style.display = 'none';
+            document.getElementById('welcomeSection').style.display = 'none';
+            document.getElementById('assessmentSection').classList.add('hidden');
+            document.getElementById('certificateSection').classList.add('hidden');
+            document.getElementById('finalCertificateSection').classList.add('hidden');
             content.classList.remove('hidden');
+            content.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // مصادر تشغيل تجريبية فعلية؛ يمكن استبدالها لاحقاً بروابط فيديوهات بيور هيلث الخاصة.
+        const mediaSources = {
+            video: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+            audio: 'https://www.w3schools.com/html/horse.ogg'
+        };
+
+        function buildMediaPlayer(lesson) {
+            const src = lesson.mediaUrl || mediaSources[lesson.type];
+            if (!src) return '';
+            if (lesson.type === 'video') {
+                return `
+                    <div class="video-container mb-6 rounded-xl overflow-hidden shadow-lg bg-gray-900">
+                        <video class="lesson-media" controls playsinline preload="metadata" aria-label="فيديو الدرس: ${lesson.title}">
+                            <source src="${src}" type="video/mp4">
+                            متصفحك لا يدعم تشغيل الفيديو. يمكنك تنزيل الملف أو فتحه في متصفح حديث.
+                        </video>
+                    </div>
+                    <div class="flex items-center gap-2 text-sm text-gray-600 bg-blue-50 border border-blue-100 rounded-lg p-3 mb-6">
+                        <span>▶️</span><span>اضغط زر التشغيل لبدء الفيديو. يتم حفظ الدرس كمكتمل عند انتهاء الوسائط أو عند الضغط على «إتمام الدرس».</span>
+                    </div>`;
+            }
+            if (lesson.type === 'audio') {
+                return `
+                    <div class="bg-gradient-to-r from-emerald-50 to-blue-50 border border-emerald-100 rounded-xl p-6 mb-6 shadow-sm">
+                        <div class="flex items-center gap-3 mb-3"><span class="text-3xl">🎧</span><strong>تشغيل المحتوى الصوتي</strong></div>
+                        <audio class="w-full" controls preload="metadata" aria-label="الصوت الخاص بالدرس: ${lesson.title}">
+                            <source src="${src}" type="audio/ogg">
+                            متصفحك لا يدعم تشغيل الصوت.
+                        </audio>
+                    </div>`;
+            }
+            return '';
+        }
+
+        function prepareLessonContent(lesson) {
+            const wrapper = document.createElement('div');
+            wrapper.innerHTML = lesson.content;
+            const player = buildMediaPlayer(lesson);
+            if (player) {
+                const mediaPlaceholder = wrapper.querySelector('.video-container, .audio-player, .audio-visualizer');
+                if (mediaPlaceholder) {
+                    const holder = document.createElement('div');
+                    holder.innerHTML = player;
+                    const existingContainer = mediaPlaceholder.closest('.video-container') || mediaPlaceholder;
+                    existingContainer.replaceWith(...holder.childNodes);
+                } else {
+                    wrapper.insertAdjacentHTML('afterbegin', player);
+                }
+            }
+            return wrapper.innerHTML;
         }
 
         // Open Lesson
         function openLesson(moduleId, lessonId) {
             const module = trainingData.modules.find(m => m.id === moduleId);
-            const lesson = module.lessons.find(l => l.id === lessonId);
+            const lesson = module && module.lessons.find(l => l.id === lessonId);
+            if (!module || !lesson) {
+                showNotification('تعذر فتح الدرس. يرجى المحاولة مرة أخرى.', 'error');
+                return;
+            }
             currentLesson = lesson;
             currentModule = module;
             
@@ -1366,15 +1470,10 @@
                         </div>
                         <h1 class="text-3xl font-bold text-gray-800">${lesson.title}</h1>
                     </div>
-                    
-                    <div class="prose prose-lg max-w-none">
-                        ${lesson.content}
-                    </div>
-                    
-                    <div class="mt-12 flex justify-between items-center pt-8 border-t border-gray-200">
-                        <button onclick="showLessonsList(currentModule)" class="flex items-center space-x-2 space-x-reverse text-gray-600 hover:text-gray-800 font-bold">
-                            <span>←</span>
-                            <span>العودة للدروس</span>
+                    <div class="prose prose-lg max-w-none">${prepareLessonContent(lesson)}</div>
+                    <div class="mt-12 flex flex-wrap gap-3 justify-between items-center pt-8 border-t border-gray-200">
+                        <button onclick="showLessonsList(currentModule)" class="flex items-center space-x-2 space-x-reverse text-gray-600 hover:text-gray-800 font-bold px-4 py-3 rounded-lg">
+                            <span>←</span><span>العودة للدروس</span>
                         </button>
                         <button onclick="completeLesson(${moduleId}, ${lessonId})" class="bg-emerald-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-emerald-700 transition-colors">
                             ✅ إتمام الدرس
@@ -1382,6 +1481,21 @@
                     </div>
                 </div>
             `;
+            document.getElementById('lessonContent').classList.remove('hidden');
+            document.getElementById('assessmentSection').classList.add('hidden');
+            document.getElementById('certificateSection').classList.add('hidden');
+            document.getElementById('finalCertificateSection').classList.add('hidden');
+            document.getElementById('lessonContent').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+            const media = body.querySelector('video, audio');
+            if (media) {
+                media.addEventListener('ended', () => {
+                    showNotification('انتهت الوسائط. اضغط «إتمام الدرس» لحفظ تقدمك.', 'success');
+                });
+                media.addEventListener('error', () => {
+                    showNotification('تعذر تحميل الوسائط من المصدر الخارجي. يمكنك متابعة النص وإتمام الدرس يدوياً.', 'warning');
+                });
+            }
         }
 
         // Complete Lesson
